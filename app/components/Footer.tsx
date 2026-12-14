@@ -7,6 +7,7 @@ const FOOTER_LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/ridham-pokiya-b7974a249" },
   { label: "GitHub", href: "https://github.com/ridhampokiya2110" },
   { label: "Dev.to", href: "https://dev.to/ridhampokiya2110" },
+  { label: "Dev.to / Tesconix", href: "https://dev.to/tesconix_technologies" },
   { label: "Medium", href: "https://medium.com/@ridhampokiya10" },
   { label: "AWS Builders", href: "https://builder.aws.com/community/@ridhampokiya10?tab=badges" },
   { label: "Calendly", href: "https://calendly.com/ridhampokiya10" },

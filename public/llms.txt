@@ -30,3 +30,4 @@ AWS, Docker, Kubernetes, Terraform, Jenkins, GitHub Actions, Python, SQL, Bash, 
 - [LinkedIn](https://www.linkedin.com/in/ridham-pokiya-b7974a249)
 - [GitHub](https://github.com/ridhampokiya2110)
 - [Medium](https://medium.com/@ridhampokiya10)
+- [Tesconix Technologies on Dev.to](https://dev.to/tesconix_technologies)

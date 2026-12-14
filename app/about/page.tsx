@@ -151,6 +151,7 @@ export default function AboutPage() {
           <li><a href="https://www.linkedin.com/in/ridham-pokiya-b7974a249" rel="me">LinkedIn</a></li>
           <li><a href="https://github.com/ridhampokiya2110" rel="me">GitHub</a></li>
           <li><a href="https://medium.com/@ridhampokiya10" rel="me">Medium</a></li>
+          <li><a href="https://dev.to/tesconix_technologies">Dev.to (Tesconix Technologies)</a></li>
           <li><a href="https://www.instagram.com/___r._.p___" rel="me">Instagram</a></li>
           <li><a href="mailto:ridhampokiya10@gmail.com">ridhampokiya10@gmail.com</a></li>
         </ul>

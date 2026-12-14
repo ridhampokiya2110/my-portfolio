@@ -7,6 +7,7 @@ const PROFILES = [
   { name: "LinkedIn", handle: "ridham-pokiya", href: personalInfo.linkedin },
   { name: "GitHub", handle: "@ridhampokiya2110", href: personalInfo.github },
   { name: "Dev.to", handle: "@ridhampokiya2110", href: personalInfo.devto },
+  { name: "Dev.to", handle: "@tesconix_technologies", href: personalInfo.devtoTesconix },
   { name: "Upwork", handle: "Verified Cloud & DevOps", href: personalInfo.upwork },
   { name: "Fiverr", handle: "Pro Seller", href: personalInfo.fiverr },
   { name: "Instagram", handle: "@ridham_pokiya_", href: personalInfo.instagram },
@@ -74,11 +75,14 @@ export default function Contact() {
               margin: 0,
             }}
           >
-            <div style={{ overflow: "hidden", paddingBottom: "0.06em" }}>
+            <motion.div
+              initial="hidden"
+              whileInView="shown"
+              viewport={{ once: false, amount: 0.2 }}
+              style={{ overflow: "hidden", paddingBottom: "0.06em" }}
+            >
               <motion.div
-                initial={{ y: "105%" }}
-                whileInView={{ y: 0 }}
-                viewport={{ once: false, amount: 0.2 }}
+                variants={{ hidden: { y: "105%" }, shown: { y: 0 } }}
                 transition={maskTransition}
               >
                 Let&apos;s build something that{" "}
@@ -94,7 +98,7 @@ export default function Contact() {
                 .
                 <span className="sr-only">Let&apos;s Connect</span>
               </motion.div>
-            </div>
+            </motion.div>
           </h2>
 
           <p

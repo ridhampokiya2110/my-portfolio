@@ -22,6 +22,7 @@ const SOCIAL_LINKS = [
   { name: "LinkedIn", href: "https://www.linkedin.com/in/ridham-pokiya-b7974a249" },
   { name: "GitHub", href: "https://github.com/ridhampokiya2110" },
   { name: "Dev.to", href: "https://dev.to/ridhampokiya2110" },
+  { name: "Dev.to / Tesconix", href: "https://dev.to/tesconix_technologies" },
   { name: "Medium", href: "https://medium.com/@ridhampokiya10" },
 ];
 
@@ -93,11 +94,14 @@ export default function About() {
                 margin: 0,
               }}
             >
-              <div style={{ overflow: "hidden", paddingBottom: "0.05em" }}>
+              <motion.div
+                initial="hidden"
+                whileInView="shown"
+                viewport={{ once: false, amount: 0.2 }}
+                style={{ overflow: "hidden", paddingBottom: "0.05em" }}
+              >
                 <motion.div
-                  initial={{ y: "105%" }}
-                  whileInView={{ y: 0 }}
-                  viewport={{ once: false, amount: 0.2 }}
+                  variants={{ hidden: { y: "105%" }, shown: { y: 0 } }}
                   transition={maskTransition}
                 >
                   The man{" "}
@@ -114,7 +118,7 @@ export default function About() {
                   {/* Accessible screen reader title for semantic hierarchy and test compatibility */}
                   <span className="sr-only">The person behind it. Who I Am</span>
                 </motion.div>
-              </div>
+              </motion.div>
             </h2>
           </div>
 

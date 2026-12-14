@@ -70,11 +70,14 @@ export default function SelectedWork() {
                 margin: 0,
               }}
             >
-              <div style={{ overflow: "hidden", paddingBottom: "0.05em" }}>
+              <motion.div
+                initial="hidden"
+                whileInView="shown"
+                viewport={{ once: false, amount: 0.2 }}
+                style={{ overflow: "hidden", paddingBottom: "0.05em" }}
+              >
                 <motion.div
-                  initial={{ y: "105%" }}
-                  whileInView={{ y: 0 }}
-                  viewport={{ once: false, amount: 0.2 }}
+                  variants={{ hidden: { y: "105%" }, shown: { y: 0 } }}
                   transition={maskTransition}
                 >
                   Systems that{" "}
@@ -89,7 +92,7 @@ export default function SelectedWork() {
                   </span>
                   .
                 </motion.div>
-              </div>
+              </motion.div>
             </h2>
           </div>
 

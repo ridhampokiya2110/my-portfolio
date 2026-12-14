@@ -22,6 +22,7 @@ export const personalInfo = {
     }
   ],
   devto: "https://dev.to/ridhampokiya2110",
+  devtoTesconix: "https://dev.to/tesconix_technologies",
   fiverr: "https://www.fiverr.com/s/2pQK2lN",
   upwork: "https://www.upwork.com/freelancers/~01ee772074df98347e?mp_source=sharev",
   github: "https://github.com/ridhampokiya2110",

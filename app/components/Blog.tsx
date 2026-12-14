@@ -18,6 +18,39 @@ const ARTICLES: ArticleItem[] = [
   {
     id: 1,
     number: "01",
+    title: "Growth isn’t accidental. It comes from making the right decisions.",
+    description:
+      "How the right digital foundation helps a business solve real problems and move forward with purpose.",
+    url: "https://dev.to/tesconix_technologies/growth-isnt-accidental-it-comes-from-making-the-right-decisions-solving-real-problems-and-using-1coo",
+    platform: "Dev.to",
+    reading_time_minutes: 1,
+    date: "2026",
+  },
+  {
+    id: 2,
+    number: "02",
+    title: "Engineering the digital future isn’t about chasing hype. It’s about operational leverage.",
+    description:
+      "Judging every technical decision by its potential to drive revenue and improve margins.",
+    url: "https://dev.to/tesconix_technologies/engineering-the-digital-future-isnt-about-chasing-hype-its-about-creating-operational-leverage-1p5k",
+    platform: "Dev.to",
+    reading_time_minutes: 1,
+    date: "2026",
+  },
+  {
+    id: 3,
+    number: "03",
+    title: "Poor software traps your operations in a cycle of costly bottlenecks",
+    description:
+      "Why slow systems and manual workarounds cost more than they seem to, and what to replace them with.",
+    url: "https://dev.to/tesconix_technologies/poor-software-doesnt-just-slow-you-down-it-traps-your-operations-in-a-cycle-of-costly-bottlenecks-21p5",
+    platform: "Dev.to",
+    reading_time_minutes: 1,
+    date: "2026",
+  },
+  {
+    id: 4,
+    number: "04",
     title: "Architecting Heeratrack: Multi-Tenant Diamond ERP on AWS Serverless",
     description:
       "A technical walkthrough of database tenant isolation, event-driven inventory tracking, and slashing operational costs by 40%.",
@@ -27,8 +60,8 @@ const ARTICLES: ArticleItem[] = [
     date: "2024",
   },
   {
-    id: 2,
-    number: "02",
+    id: 5,
+    number: "05",
     title: "Zero-Downtime Infrastructure: Surviving High-Throughput Traffic Spikes",
     description:
       "Patterns for resilient Kubernetes topologies, auto-scaling ECS clusters, and proactive CloudWatch anomaly detection.",
@@ -38,8 +71,8 @@ const ARTICLES: ArticleItem[] = [
     date: "2024",
   },
   {
-    id: 3,
-    number: "03",
+    id: 6,
+    number: "06",
     title: "Engineering Validexio: Automated Data Pipelines & Verification Engine",
     description:
       "Building high-throughput verification pipelines handling 100K+ records with sub-second latency and zero data leakage.",
@@ -49,8 +82,8 @@ const ARTICLES: ArticleItem[] = [
     date: "2024",
   },
   {
-    id: 4,
-    number: "04",
+    id: 7,
+    number: "07",
     title: "Pragmatic DevOps: CI/CD Pipelines That Actually Prevent Outages",
     description:
       "Why automated rollback strategies, ephemeral preview environments, and immutable containers beat manual deploy checklists.",
@@ -130,11 +163,14 @@ export default function Blog() {
                 margin: 0,
               }}
             >
-              <div style={{ overflow: "hidden", paddingBottom: "0.05em" }}>
+              <motion.div
+                initial="hidden"
+                whileInView="shown"
+                viewport={{ once: false, amount: 0.2 }}
+                style={{ overflow: "hidden", paddingBottom: "0.05em" }}
+              >
                 <motion.div
-                  initial={{ y: "105%" }}
-                  whileInView={{ y: 0 }}
-                  viewport={{ once: false, amount: 0.2 }}
+                  variants={{ hidden: { y: "105%" }, shown: { y: 0 } }}
                   transition={maskTransition}
                 >
                   Words on{" "}
@@ -150,7 +186,7 @@ export default function Blog() {
                   .
                   <span className="sr-only">Thoughts &amp; Articles</span>
                 </motion.div>
-              </div>
+              </motion.div>
             </h2>
           </div>
 

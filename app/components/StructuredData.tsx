@@ -54,8 +54,8 @@ const personSchema = {
     "Software as a service",
     "Enterprise resource planning",
   ],
-  // Only profiles that resolve publicly. dev.to/ridhampokiya2110 returned 404 to
-  // logged-out visitors on 2026-12-14; add it back once it is public again.
+  // Only profiles that resolve publicly. dev.to/ridhampokiya2110 is suspended
+  // (checked 2026-12-14); add it back once it is public again.
   sameAs: [
     "https://www.linkedin.com/in/ridham-pokiya-b7974a249",
     "https://github.com/ridhampokiya2110",
@@ -84,6 +84,7 @@ const tesconixSchema = {
   name: "Tesconix Technologies",
   alternateName: "Tesconix",
   url: "https://www.tesconix.com",
+  sameAs: ["https://dev.to/tesconix_technologies"],
   logo: `${SITE_URL}/images/tesconix-technologies-logo.png`,
   description:
     "Software and cloud engineering studio in Surat, India, working on AWS infrastructure, CI/CD automation, custom software and SaaS development.",

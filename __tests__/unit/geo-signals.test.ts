@@ -108,7 +108,7 @@ describe("GEO Entity Signals — white box unit tests", () => {
 
   it("includes experience / internship signals", () => {
     const expSignals = GEO_ENTITY_SIGNALS.filter((s) =>
-      /internship|deskcode|unified data/i.test(s)
+      /internship|deskcode|unified mentor/i.test(s)
     );
     expect(expSignals.length).toBeGreaterThanOrEqual(5);
   });

@@ -279,9 +279,9 @@ describe("Experience — complete system tests", () => {
     expect(screen.getByText(/data analyst intern/i)).toBeInTheDocument();
   });
 
-  it("renders Unified Data Analysis company", () => {
+  it("renders Unified Mentor company", () => {
     render(<Experience />);
-    expect(screen.getByText(/unified data analysis/i)).toBeInTheDocument();
+    expect(screen.getByText(/unified mentor/i)).toBeInTheDocument();
   });
 
   it("renders exactly 4 experience h3 headings", () => {

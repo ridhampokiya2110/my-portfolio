@@ -177,7 +177,7 @@ export const experience = [
   },
   {
     role: "Data Analyst Intern",
-    org: "Unified Data Analysis",
+    org: "Unified Mentor Pvt Ltd",
     date: "Internship",
     type: "internship",
     desc: "Handled large-scale datasets for Netflix & PlayStore using SQL and Python. Delivered actionable insights through data cleaning, visualisation, and statistical analysis.",

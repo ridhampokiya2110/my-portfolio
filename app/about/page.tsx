@@ -98,6 +98,10 @@ export default function AboutPage() {
           <p>Infrastructure operations, system configuration and task automation.</p>
         </div>
         <div className={styles.item}>
+          <h3>Data Analyst Intern, Unified Mentor Pvt. Ltd.</h3>
+          <p>Data cleaning, analysis and visualisation with SQL and Python.</p>
+        </div>
+        <div className={styles.item}>
           <h3>Core Member, AWS Student Builder Group at PPSU</h3>
           <p>Workshops on AWS services and serverless deployments for students.</p>
         </div>

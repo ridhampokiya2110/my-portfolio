@@ -222,3 +222,35 @@ describe("Mobile QA Testing Suite (Black, Grey, White Box)", () => {
     });
   });
 });
+
+describe("Services hover colours", () => {
+  const original = window.matchMedia;
+  const asDevice = (hasMouse: boolean) => {
+    window.matchMedia = ((query: string) => ({
+      matches: hasMouse && query.includes("hover: hover"),
+      media: query,
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn(),
+      addListener: jest.fn(),
+      removeListener: jest.fn(),
+    })) as unknown as typeof window.matchMedia;
+  };
+  const titleAfterHover = () => {
+    const { container } = render(<Services />);
+    fireEvent.mouseEnter(container.querySelector(".service-row")!);
+    return container.querySelector(".service-row h3") as HTMLElement;
+  };
+  afterEach(() => {
+    window.matchMedia = original;
+  });
+
+  it("keeps dark text when a phone tap fires mouseenter", () => {
+    asDevice(false);
+    expect(titleAfterHover().getAttribute("style")).not.toMatch(/#fff|255, 255, 255/i);
+  });
+
+  it("still turns white on the dark desktop fill", () => {
+    asDevice(true);
+    expect(titleAfterHover().getAttribute("style")).toMatch(/#fff|255, 255, 255/i);
+  });
+});

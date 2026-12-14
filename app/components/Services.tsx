@@ -191,7 +191,13 @@ export default function Services() {
                   delay: shouldReduceMotion ? 0 : idx * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                onMouseEnter={() => setHoveredIdx(idx)}
+                onMouseEnter={() => {
+                  // A tap also fires mouseenter. The white hover text is only
+                  // readable on the dark fill, which exists from 900px up.
+                  if (window.matchMedia("(hover: hover) and (min-width: 900px)").matches) {
+                    setHoveredIdx(idx);
+                  }
+                }}
                 onMouseLeave={() => setHoveredIdx(null)}
                 onClick={() =>
                   setMobileOpenIdx(isMobileOpen ? null : idx)

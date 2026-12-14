@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./mobile.css";
+import StyledJsxRegistry from "./registry";
 import StructuredData from "./components/StructuredData";
 import SmoothScroll from "./components/SmoothScroll";
 import CustomCursor from "./components/CustomCursor";
@@ -113,7 +114,7 @@ export default function RootLayout({
         <CustomCursor />
         {/* JSON-LD entity graph */}
         <StructuredData />
-        {children}
+        <StyledJsxRegistry>{children}</StyledJsxRegistry>
       </body>
     </html>
   );

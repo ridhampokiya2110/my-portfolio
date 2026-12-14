@@ -25,6 +25,23 @@
     font-size: 16.5px !important;
   }
 
+  /*
+   * Entrance animations start hidden and need the scripts to run. On a slow
+   * mobile connection that meant seconds of blank page, so phones show
+   * everything straight away.
+   */
+  main > section h1 > div > div,
+  main > section h2 > div > div,
+  main #hero .hero-left-content > *,
+  main #hero .hero-credentials-container > div,
+  main #services .service-row,
+  main #about .about-text-col > div,
+  main #experience .experience-card,
+  main #skills .skill-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   /* The stone already names the section you are in. */
   main > section .header-left-col > p:first-child,
   main #contact p:has(+ h2) {

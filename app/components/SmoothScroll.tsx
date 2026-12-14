@@ -5,10 +5,10 @@ import Lenis from "@studio-freight/lenis";
 
 export default function SmoothScroll() {
   useEffect(() => {
-    // Check for reduced motion preference
+    // Phones already scroll better natively than any script can.
     if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.matchMedia("(pointer: coarse)").matches
     ) {
       return;
     }
@@ -25,9 +25,9 @@ export default function SmoothScroll() {
 
     function raf(time: number) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
-    const rafId = requestAnimationFrame(raf);
+    let rafId = requestAnimationFrame(raf);
 
     return () => {
       cancelAnimationFrame(rafId);

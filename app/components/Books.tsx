@@ -129,7 +129,7 @@ export default function Books() {
               <motion.div
                 initial="hidden"
                 whileInView="shown"
-                viewport={{ once: false, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.2 }}
                 style={{ overflow: "hidden", paddingBottom: "0.05em" }}
               >
                 <motion.div

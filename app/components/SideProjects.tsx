@@ -75,7 +75,7 @@ export default function SideProjects() {
               <motion.div
                 initial="hidden"
                 whileInView="shown"
-                viewport={{ once: false, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.2 }}
                 style={{ overflow: "hidden", paddingBottom: "0.05em" }}
               >
                 <motion.div
@@ -119,6 +119,7 @@ export default function SideProjects() {
 
         {/* Compact 3-Column Grid */}
         <div
+          className="lab-shelf"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
@@ -130,7 +131,7 @@ export default function SideProjects() {
               key={p.title}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.15 }}
+              viewport={{ once: true, amount: 0.15 }}
               transition={{
                 duration: shouldReduceMotion ? 0 : 0.6,
                 delay: shouldReduceMotion ? 0 : (i % 3) * 0.08,

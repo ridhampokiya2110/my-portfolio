@@ -1,0 +1,492 @@
+/*
+ * Phone layout for the home page.
+ *
+ * On a small screen every section used to be the same tall stack of cards.
+ * Here each one moves in its own way: work cards slide over each other,
+ * services open like drawers, products, steps and lab pieces turn sideways.
+ * Section ids carry the specificity needed to beat the inline styles.
+ */
+@media (max-width: 819px) {
+  /* `hidden` on body makes it a scroll box and stops position: sticky. */
+  body {
+    overflow-x: clip !important;
+  }
+  footer {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Headings: same voice, less air */
+  main > section:not(#hero) > div > div:has(> .header-left-col) {
+    gap: 12px !important;
+    padding-bottom: 22px !important;
+    margin-bottom: 22px !important;
+  }
+  main > section .header-right-col p {
+    font-size: 16.5px !important;
+  }
+
+  /* The stone already names the section you are in. */
+  main > section .header-left-col > p:first-child,
+  main #contact p:has(+ h2) {
+    display: none;
+  }
+
+  /* ── Hero ── */
+  main #hero .hero-eyebrow {
+    flex-wrap: wrap;
+    gap: 2px 10px !important;
+    letter-spacing: 0.1em !important;
+  }
+  main #hero .hero-eyebrow span {
+    white-space: nowrap;
+  }
+  main #hero .hero-credentials-container > div {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 18px 16px !important;
+  }
+
+  /* ── Work: the second case slides over the first ── */
+  main #work .sticky-card-wrapper {
+    position: sticky !important;
+    top: calc(16px + var(--card, 0) * 14px) !important;
+    margin-bottom: 20px !important;
+  }
+  main #work .sticky-card-wrapper:nth-child(2) {
+    --card: 1;
+  }
+  main #work .sticky-card-wrapper.is-open {
+    position: relative !important;
+    top: auto !important;
+  }
+  main #work .case-study-card {
+    padding: 22px 20px !important;
+    border-radius: 14px !important;
+    box-shadow: 0 -10px 30px rgba(11, 15, 25, 0.1) !important;
+  }
+  main #work .case-study-card h3 {
+    font-size: clamp(34px, 10.4vw, 44px) !important;
+    margin-bottom: 18px !important;
+  }
+  main #work .card-left-col {
+    margin-bottom: 0 !important;
+  }
+  /* The slash between number and category is orphaned once they wrap. */
+  main #work .case-study-card > div:first-child > div:first-child > span:nth-child(2),
+  main #products .product-card > div:first-child > div:first-child > span:nth-child(2) {
+    display: none;
+  }
+  main #work .case-result {
+    order: -1;
+  }
+  main #work .case-extra,
+  main #work .card-right-col {
+    display: none !important;
+  }
+  main #work .is-open .case-extra {
+    display: block !important;
+  }
+  main #work .is-open .case-blocks ~ *,
+  main #work .is-open div.case-extra:has(> span + span + span) {
+    display: flex !important;
+  }
+  main #work .is-open .card-right-col {
+    display: flex !important;
+    min-height: 0 !important;
+    min-width: 0;
+  }
+  /* Diagram text is unreadable at phone width, so it pans at a legible size. */
+  main #work .visual-frame {
+    display: block !important;
+    flex: none !important;
+    aspect-ratio: auto !important;
+    height: 396px !important;
+    padding: 12px !important;
+    overflow: auto hidden !important;
+    overscroll-behavior-x: contain;
+  }
+  main #work .visual-inner {
+    width: 560px !important;
+    height: 370px !important;
+    transform: none !important;
+  }
+  main #work .visual-frame > div:last-child {
+    display: none;
+  }
+  main #work .case-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  /* ── Services: closed drawers, one line each ── */
+  main #services .service-row {
+    --service-pad: 14px 2px;
+    --service-open: 420px;
+  }
+  main #services .service-row-grid {
+    grid-template-columns: 1fr 44px !important;
+    gap: 0 12px !important;
+  }
+  main #services .service-num {
+    display: none;
+  }
+  main #services .service-title-col {
+    grid-column: 1 !important;
+  }
+  main #services .service-title-col h3 {
+    font-size: 27px !important;
+  }
+  main #services .service-arrow-col {
+    grid-column: 2 !important;
+    grid-row: 1;
+    align-self: center !important;
+  }
+  main #services .service-toggle {
+    width: 44px;
+    height: 44px;
+    justify-content: center;
+  }
+  main #services .service-outcome-col {
+    display: none !important;
+    grid-column: 1 / -1 !important;
+  }
+  main #services .is-open .service-outcome-col {
+    display: flex !important;
+  }
+  main #services .service-row.is-open {
+    --service-pad: 16px 16px 22px;
+    border-radius: 12px;
+  }
+
+  /* ── Sideways shelves: products, steps, lab ── */
+  main #products .product-deck,
+  main #approach .approach-right-column,
+  main #side-projects .lab-shelf {
+    overflow-x: auto !important;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    /* Bleed to the screen edges so the next card is always seen waiting. */
+    width: auto !important;
+    margin-inline: -20px;
+    padding: 6px 20px 14px;
+    scroll-padding-inline: 20px;
+    perspective: 900px;
+  }
+  main #products .product-deck::-webkit-scrollbar,
+  main #approach .approach-right-column::-webkit-scrollbar,
+  main #side-projects .lab-shelf::-webkit-scrollbar {
+    display: none;
+  }
+
+  main #products .product-deck {
+    display: flex;
+    gap: 14px;
+  }
+  main #products .sticky-card-wrapper {
+    position: relative !important;
+    top: auto !important;
+    flex: 0 0 86%;
+    margin: 0 !important;
+    scroll-snap-align: center;
+  }
+  main #products .product-card {
+    height: 100%;
+    min-height: 0 !important;
+    padding: 20px !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  main #products .product-card h3 {
+    font-size: 42px !important;
+    margin-bottom: 12px !important;
+  }
+  main #products .product-left-col {
+    margin-bottom: 0 !important;
+  }
+  main #products .product-right-col {
+    display: none !important;
+  }
+
+  main #approach .approach-left-column {
+    display: none !important;
+  }
+  main #approach .approach-right-column {
+    flex-direction: row !important;
+    gap: 14px !important;
+  }
+  main #approach .approach-step-card {
+    flex: 0 0 84%;
+    scroll-snap-align: center;
+    padding: 20px !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  main #approach .approach-step-card > div:first-child {
+    padding: 0 !important;
+    margin-bottom: 4px !important;
+    border: 0 !important;
+  }
+  main #approach .approach-step-card > div:first-child > div:last-child,
+  main #approach .approach-step-card > div:first-child span + div > span:first-child {
+    display: none !important;
+  }
+  main #approach .approach-step-card h3 {
+    font-size: 38px !important;
+    margin-bottom: 10px !important;
+  }
+  main #approach .approach-step-card > p {
+    font-size: 16px !important;
+    line-height: 1.55 !important;
+    margin-bottom: 18px !important;
+  }
+  main #approach .approach-step-card > div:nth-last-child(2) {
+    margin-bottom: 14px !important;
+  }
+  main #approach .approach-step-card > div:nth-last-child(2) > div:last-child {
+    gap: 4px !important;
+  }
+  main #approach .approach-step-card > div:nth-last-child(2) > div:last-child > div {
+    padding: 3px 0 !important;
+    border: 0 !important;
+    background: none !important;
+  }
+
+  main #side-projects .lab-shelf {
+    display: grid !important;
+    grid-template-columns: none !important;
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    grid-auto-columns: 74%;
+    gap: 14px !important;
+  }
+  main #side-projects .lab-card {
+    scroll-snap-align: center;
+    padding: 18px !important;
+    border-radius: 14px !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  main #side-projects .lab-card p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+    flex: none !important;
+    font-size: 15px !important;
+    margin-bottom: 10px !important;
+  }
+
+  /* ── About: facts as a ledger ── */
+  main #about .about-portrait-col > div > div:last-child:not(.about-portrait-frame) {
+    display: none !important;
+  }
+  main #about .about-text-col p {
+    font-size: 16.5px !important;
+    line-height: 1.6 !important;
+  }
+  main #about .fact-grid-row {
+    grid-template-columns: 104px 1fr !important;
+    gap: 14px !important;
+    padding: 12px 0 !important;
+  }
+  main #about .fact-grid-row span:first-child {
+    font-family: var(--font-body) !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  /* ── Experience: one thread, no boxes ── */
+  main #experience .experience-card {
+    padding: 0 0 26px 10px !important;
+    border: 0 !important;
+    border-left: 2px solid var(--border-hairline) !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  main #experience div:has(> .experience-card) {
+    gap: 0 !important;
+    padding-left: 6px;
+  }
+  main #experience .experience-card:last-child {
+    border-color: transparent !important;
+    padding-bottom: 0 !important;
+  }
+  main #experience .tl-dot {
+    left: -7px !important;
+    top: 4px !important;
+    width: 12px !important;
+    height: 12px !important;
+    /* A cut stone rather than a dot */
+    border-radius: 0 !important;
+    rotate: 45deg;
+  }
+  main #experience .experience-card > div:last-child {
+    gap: 8px !important;
+  }
+  main #experience .exp-left > div:first-child > span:first-child {
+    display: none;
+  }
+  main #experience .exp-left > div:first-child {
+    margin-bottom: 6px !important;
+  }
+  main #experience .exp-left > div:first-child > span {
+    padding: 0 !important;
+    border: 0 !important;
+    font-size: 13px !important;
+    letter-spacing: 0.04em !important;
+  }
+  main #experience .exp-left h3 {
+    font-size: 27px !important;
+  }
+  main #experience .exp-right p {
+    font-size: 16px !important;
+    line-height: 1.55 !important;
+  }
+
+  /* ── Contact: profiles side by side ── */
+  /* Twelve columns of gaps alone are too wide for a 360px phone. */
+  main #contact div:has(> .contact-right-col) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  main #contact div:has(> .contact-right-col) > div {
+    grid-column: 1 / -1 !important;
+    min-width: 0;
+  }
+  main #contact .contact-right-col > div {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px !important;
+  }
+  main #contact .contact-profile-card {
+    padding: 12px 14px !important;
+    border-radius: 10px !important;
+  }
+  main #contact .contact-profile-card > div {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 2px !important;
+  }
+  main #contact .contact-profile-card > div > span:nth-child(2),
+  main #contact .contact-profile-card > span {
+    display: none;
+  }
+  main #contact .contact-profile-card > div > span:first-child {
+    letter-spacing: 0.04em !important;
+    text-transform: none !important;
+  }
+  main #contact .contact-profile-card > div > span:last-child {
+    max-width: 100%;
+    font-size: 11.5px !important;
+    letter-spacing: -0.01em !important;
+  }
+  main #contact a[href^="mailto:"] > div:last-child {
+    font-size: min(28px, 6.8vw) !important;
+  }
+
+  /* ── Skills: everything on one screen ── */
+  main #skills .skill-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 26px 20px !important;
+  }
+  main #skills .skill-card {
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  main #skills .skill-card > div:first-child {
+    padding-bottom: 8px !important;
+    margin-bottom: 6px !important;
+  }
+  main #skills .skill-card > div:first-child > span {
+    display: none;
+  }
+  main #skills .skill-card h3 {
+    font-size: 24px !important;
+    line-height: 1.15;
+  }
+  main #skills .skill-card > div:last-child {
+    gap: 0 !important;
+  }
+  main #skills .skill-card > div:last-child > div {
+    padding: 5px 0 !important;
+    border: 0 !important;
+    background: none !important;
+  }
+  main #skills .skill-dots-track + span {
+    display: none;
+  }
+  main #skills .skill-dots-track {
+    gap: 3px !important;
+  }
+
+  /* ── Writing: a contents page, not a wall of cards ── */
+  main #blog .writing-item-row {
+    padding: 16px 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--border-hairline) !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  main #blog div:has(> .writing-item-row) {
+    gap: 0 !important;
+  }
+  main #blog .writing-title-col p {
+    display: none;
+  }
+  main #blog .writing-title-col h3 {
+    font-size: 22px !important;
+    margin-bottom: 0 !important;
+  }
+  main #blog .writing-item-row > div {
+    gap: 8px !important;
+  }
+  main #blog .writing-meta-col span {
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    letter-spacing: 0.02em !important;
+    text-transform: none !important;
+  }
+  main #blog .writing-arrow {
+    display: none !important;
+  }
+}
+
+/* Cards tilt like neighbouring facets as they pass the middle of the screen. */
+@supports (animation-timeline: view(inline)) {
+  @media (max-width: 819px) and (prefers-reduced-motion: no-preference) {
+    main #products .sticky-card-wrapper,
+    main #approach .approach-step-card,
+    main #side-projects .lab-card {
+      animation: facet-turn linear both;
+      animation-timeline: view(inline);
+    }
+    @keyframes facet-turn {
+      0% { rotate: y -28deg; }
+      38%, 62% { rotate: y 0deg; }
+      100% { rotate: y 28deg; }
+    }
+  }
+}

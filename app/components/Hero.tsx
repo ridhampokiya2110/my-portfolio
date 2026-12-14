@@ -60,6 +60,7 @@ export default function Hero() {
             <div className="hero-left-content">
               {/* Category Eyebrow in Geist Mono */}
               <div
+                className="hero-eyebrow"
                 style={{
                   fontFamily: "var(--font-mono, monospace)",
                   fontSize: "clamp(11.5px, 0.9vw, 13px)",

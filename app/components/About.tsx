@@ -97,7 +97,7 @@ export default function About() {
               <motion.div
                 initial="hidden"
                 whileInView="shown"
-                viewport={{ once: false, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.2 }}
                 style={{ overflow: "hidden", paddingBottom: "0.05em" }}
               >
                 <motion.div
@@ -252,7 +252,7 @@ export default function About() {
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.15 }}
+              viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 display: "flex",
@@ -284,7 +284,7 @@ export default function About() {
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.15 }}
+              viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 display: "flex",

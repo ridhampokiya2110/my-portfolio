@@ -78,7 +78,7 @@ export default function Contact() {
             <motion.div
               initial="hidden"
               whileInView="shown"
-              viewport={{ once: false, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.2 }}
               style={{ overflow: "hidden", paddingBottom: "0.06em" }}
             >
               <motion.div
@@ -371,7 +371,7 @@ export default function Contact() {
             >
               {PROFILES.map((profile) => (
                 <a
-                  key={profile.name}
+                  key={profile.href}
                   href={profile.href}
                   target="_blank"
                   rel="noopener noreferrer"

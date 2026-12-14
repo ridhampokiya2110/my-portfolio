@@ -15,7 +15,7 @@ import Books from "./components/Books";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import CustomCursor from "./components/CustomCursor";
-import MobileNav from "./components/MobileNav";
+import StoneRail from "./components/StoneRail";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -48,7 +48,7 @@ export default function Page() {
       </main>
 
       <Footer />
-      <MobileNav />
+      <StoneRail />
     </>
   );
 }

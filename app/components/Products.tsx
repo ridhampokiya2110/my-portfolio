@@ -551,7 +551,7 @@ export default function Products() {
               <motion.div
                 initial="hidden"
                 whileInView="shown"
-                viewport={{ once: false, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.2 }}
                 style={{ overflow: "hidden", paddingBottom: "0.05em" }}
               >
                 <motion.div
@@ -594,7 +594,7 @@ export default function Products() {
         </div>
 
         {/* Sticky Stacked Product Panels */}
-        <div style={{ position: "relative", width: "100%" }}>
+        <div className="product-deck" style={{ position: "relative", width: "100%" }}>
           {PRODUCTS.map((product, idx) => (
             <ProductCard
               key={product.id}

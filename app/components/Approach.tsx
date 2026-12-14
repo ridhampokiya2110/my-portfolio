@@ -84,9 +84,22 @@ export default function Approach() {
 
   // Track active panel based on viewport center
   useEffect(() => {
+    const track = panelsContainerRef.current;
+
+    // On phones the steps sit side by side, so the one nearest the centre leads.
+    const handleSwipe = () => {
+      if (!track || track.scrollWidth <= track.clientWidth + 4) return;
+      const middle = track.scrollLeft + track.clientWidth / 2;
+      const gaps = panelRefs.current.map((panel) =>
+        panel ? Math.abs(panel.offsetLeft + panel.offsetWidth / 2 - middle) : Infinity
+      );
+      setActiveStep(gaps.indexOf(Math.min(...gaps)));
+    };
+
     const handleScroll = () => {
       const panels = panelRefs.current;
       if (!panels || panels.length === 0) return;
+      if (track && track.scrollWidth > track.clientWidth + 4) return;
       const targetY = window.innerHeight * 0.45;
 
       let bestIndex = 0;
@@ -109,15 +122,25 @@ export default function Approach() {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    track?.addEventListener("scroll", handleSwipe, { passive: true });
     handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      track?.removeEventListener("scroll", handleSwipe);
+    };
   }, []);
 
   const handleStepClick = (idx: number) => {
     setActiveStep(idx);
     const targetEl = panelRefs.current[idx];
     if (targetEl) {
-      targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      const track = panelsContainerRef.current;
+      const sideways = !!track && track.scrollWidth > track.clientWidth + 4;
+      targetEl.scrollIntoView(
+        sideways
+          ? { behavior: "smooth", block: "nearest", inline: "center" }
+          : { behavior: "smooth", block: "center" }
+      );
     }
   };
 
@@ -183,7 +206,7 @@ export default function Approach() {
               <motion.div
                 initial="hidden"
                 whileInView="shown"
-                viewport={{ once: false, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.2 }}
                 style={{ overflow: "hidden", paddingBottom: "0.05em" }}
               >
                 <motion.div
@@ -274,7 +297,7 @@ export default function Approach() {
                   onClick={() => handleStepClick(idx)}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: false, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.2 }}
                   transition={{
                     duration: shouldReduceMotion ? 0 : 0.6,
                     ease: [0.22, 1, 0.36, 1],

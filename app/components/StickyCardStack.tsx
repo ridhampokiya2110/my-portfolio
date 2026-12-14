@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { CaseStudyCardData } from "@/data/work";
 import ArchitectureDiagram from "./ArchitectureDiagram";
@@ -33,6 +33,7 @@ function SingleCard({ card, index, total }: SingleCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const isLast = index === total - 1;
+  const [open, setOpen] = useState(false);
 
   // Track the scroll of this specific card relative to the viewport
   const { scrollYProgress } = useScroll({
@@ -77,7 +78,7 @@ function SingleCard({ card, index, total }: SingleCardProps) {
   return (
     <div
       ref={cardRef}
-      className="sticky-card-wrapper"
+      className={`sticky-card-wrapper ${open ? "is-open" : ""}`}
       style={{
         position: "sticky",
         top: `calc(8vh + ${index * 16}px)`,
@@ -183,6 +184,7 @@ function SingleCard({ card, index, total }: SingleCardProps) {
 
               {/* Three Structured Labelled Blocks */}
               <div
+                className="case-blocks"
                 style={{
                   display: "flex",
                   flexDirection: "column",
@@ -191,7 +193,7 @@ function SingleCard({ card, index, total }: SingleCardProps) {
                 }}
               >
                 {/* Block 1: Problem */}
-                <div>
+                <div className="case-extra">
                   <span
                     style={{
                       display: "block",
@@ -220,7 +222,7 @@ function SingleCard({ card, index, total }: SingleCardProps) {
                 </div>
 
                 {/* Block 2: What I Built */}
-                <div>
+                <div className="case-extra">
                   <span
                     style={{
                       display: "block",
@@ -249,7 +251,7 @@ function SingleCard({ card, index, total }: SingleCardProps) {
                 </div>
 
                 {/* Block 3: Result / Outcome */}
-                <div>
+                <div className="case-result">
                   <span
                     style={{
                       display: "block",
@@ -282,8 +284,19 @@ function SingleCard({ card, index, total }: SingleCardProps) {
 
             {/* Bottom Row: Stack Chips + Case Link */}
             <div>
+              {/* Phones show the result first and open the rest on request */}
+              <button
+                type="button"
+                className="case-more"
+                aria-expanded={open}
+                onClick={() => setOpen(!open)}
+              >
+                {open ? "Close the build notes" : "See how it was built"}
+              </button>
+
               {/* Stack Chips with Hairline Outline */}
               <div
+                className="case-extra"
                 style={{
                   display: "flex",
                   flexWrap: "wrap",
@@ -478,6 +491,9 @@ export default function StickyCardStack({ cards }: StickyCardStackProps) {
         }
 
         /* Underline draw on case link */
+        .case-more {
+          display: none;
+        }
         .case-study-link::after {
           content: "";
           position: absolute;

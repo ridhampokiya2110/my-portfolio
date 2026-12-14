@@ -4,7 +4,7 @@
  *
  * Tests EVERY component in the portfolio codebase:
  * Hero, About, Skills, Experience, Projects, Blog, Contact,
- * Footer, Navbar, MobileNav, CustomCursor, StructuredData
+ * Footer, Navbar, StoneRail, CustomCursor, StructuredData
  *
  * Testing dimensions:
  * - Renders without crashing
@@ -16,8 +16,10 @@
  * - Security (rel=noopener, no secrets)
  */
 
+import fs from "fs";
+import path from "path";
 import React from "react";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import "@testing-library/jest-dom";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -755,52 +757,60 @@ describe("Navbar — complete system tests", () => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// MOBILENAV COMPONENT — Full System Tests
+// STONERAIL COMPONENT — phone section control
 // ─────────────────────────────────────────────────────────────────────────────
-import MobileNav from "../../app/components/MobileNav";
+import StoneRail, { CHAPTERS } from "../../app/components/StoneRail";
+import { FACETS, facetsCut, stonePoints } from "../../app/lib/brilliant";
 
-describe("MobileNav — complete system tests", () => {
-  it("renders without crashing", () => {
-    expect(() => render(<MobileNav />)).not.toThrow();
-  });
-
-  it("renders mobile bottom nav container", () => {
-    const { container } = render(<MobileNav />);
-    expect(container.querySelector(".mobile-bottom-nav")).toBeInTheDocument();
-  });
-
-  it("renders nav items for all nav links", () => {
-    const { container } = render(<MobileNav />);
-    const navItems = container.querySelectorAll(".nav-item");
-    expect(navItems.length).toBeGreaterThanOrEqual(5);
-  });
-
-  it("all nav items have aria-label for accessibility", () => {
-    const { container } = render(<MobileNav />);
-    const navItems = container.querySelectorAll("a.nav-item");
-    navItems.forEach((item) => {
-      expect(item.getAttribute("aria-label")).toBeTruthy();
+describe("StoneRail", () => {
+  const setup = () => {
+    CHAPTERS.forEach(({ id }, i) => {
+      const el = document.createElement("section");
+      el.id = id;
+      el.dataset.fake = "1";
+      el.getBoundingClientRect = () => ({ top: (i + 1) * 1000 - window.scrollY }) as DOMRect;
+      document.body.appendChild(el);
     });
+    window.scrollTo = jest.fn() as unknown as typeof window.scrollTo;
+    return render(<StoneRail />);
+  };
+  afterEach(() => document.querySelectorAll("[data-fake]").forEach((el) => el.remove()));
+
+  it("exposes a named slider covering every chapter", () => {
+    const { container } = setup();
+    const slider = container.querySelector('[role="slider"]')!;
+    expect(slider).toHaveAttribute("aria-label", "Jump to section");
+    expect(slider).toHaveAttribute("aria-valuemax", String(CHAPTERS.length));
+    expect(slider).toHaveAttribute("aria-valuetext", "Portraits");
   });
 
-  it("nav items have correct href anchors", () => {
-    const { container } = render(<MobileNav />);
-    expect(container.querySelector('a[href="#about"]')).toBeInTheDocument();
-    expect(container.querySelector('a[href="#skills"]')).toBeInTheDocument();
-    expect(container.querySelector('a[href="#contact"]')).toBeInTheDocument();
+  it("jumps with the keyboard", () => {
+    const { container } = setup();
+    const slider = container.querySelector('[role="slider"]')!;
+    fireEvent.keyDown(slider, { key: "ArrowRight" });
+    expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 2000, behavior: "instant" });
+    fireEvent.keyDown(slider, { key: "End" });
+    expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 12000, behavior: "instant" });
   });
 
-  it("renders SVG icons for each nav item", () => {
-    const { container } = render(<MobileNav />);
-    const svgs = container.querySelectorAll("svg");
-    expect(svgs.length).toBeGreaterThanOrEqual(5);
+  it("ignores keys that are not its own", () => {
+    const { container } = setup();
+    fireEvent.keyDown(container.querySelector('[role="slider"]')!, { key: "Tab" });
+    expect(window.scrollTo).not.toHaveBeenCalled();
   });
 
-  it("renders style element with mobile CSS", () => {
-    const { container } = render(<MobileNav />);
-    const styleEl = container.querySelector("style");
-    expect(styleEl).toBeInTheDocument();
-    expect(styleEl?.textContent).toMatch(/mobile-bottom-nav/);
+  it("every chapter exists as a section on the home page", () => {
+    const dir = path.join(process.cwd(), "app/components");
+    const source = fs.readdirSync(dir).filter((f) => f.endsWith(".tsx") && f !== "StoneRail.tsx")
+      .map((f) => fs.readFileSync(path.join(dir, f), "utf8")).join("\n");
+    CHAPTERS.forEach(({ id }) => expect(source).toContain(`id="${id}"`));
+  });
+
+  it("finishes all 33 facets, and a true circle, only at the last chapter", () => {
+    expect(FACETS).toHaveLength(33);
+    expect(facetsCut(CHAPTERS.length - 1, CHAPTERS.length)).toBeLessThan(33);
+    expect(facetsCut(CHAPTERS.length, CHAPTERS.length)).toBe(33);
+    stonePoints(1, 0.4).slice(16).forEach(([x, y]) => expect(Math.hypot(x, y)).toBeCloseTo(46));
   });
 });
 

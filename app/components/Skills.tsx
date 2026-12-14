@@ -72,7 +72,7 @@ export default function Skills() {
               <motion.div
                 initial="hidden"
                 whileInView="shown"
-                viewport={{ once: false, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.2 }}
                 style={{ overflow: "hidden", paddingBottom: "0.05em" }}
               >
                 <motion.div
@@ -105,6 +105,7 @@ export default function Skills() {
 
         {/* 4-Column Clean Editorial Grid */}
         <div
+          className="skill-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
@@ -116,7 +117,7 @@ export default function Skills() {
               key={group.category}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.15 }}
+              viewport={{ once: true, amount: 0.15 }}
               transition={{
                 duration: shouldReduceMotion ? 0 : 0.6,
                 delay: shouldReduceMotion ? 0 : gi * 0.08,

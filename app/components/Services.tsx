@@ -133,7 +133,7 @@ export default function Services() {
               <motion.div
                 initial="hidden"
                 whileInView="shown"
-                viewport={{ once: false, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.2 }}
                 style={{ overflow: "hidden", paddingBottom: "0.05em" }}
               >
                 <motion.div
@@ -185,7 +185,7 @@ export default function Services() {
                 key={s.number}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{
                   duration: shouldReduceMotion ? 0 : 0.6,
                   delay: shouldReduceMotion ? 0 : idx * 0.08,
@@ -197,7 +197,7 @@ export default function Services() {
                   setMobileOpenIdx(isMobileOpen ? null : idx)
                 }
                 data-cursor="explore"
-                className="service-row"
+                className={`service-row ${isMobileOpen ? "is-open" : ""}`}
                 style={{
                   position: "relative",
                   borderBottom: "1px solid var(--border-hairline, #DAD6CC)",
@@ -228,7 +228,7 @@ export default function Services() {
                   style={{
                     position: "relative",
                     zIndex: 2,
-                    padding: "clamp(28px, 3.5vw, 44px) clamp(20px, 3vw, 40px)",
+                    padding: "var(--service-pad, clamp(28px, 3.5vw, 44px) clamp(20px, 3vw, 40px))",
                     transition: "color 0.4s ease",
                     color: isHovered
                       ? "#FFFFFF"
@@ -353,6 +353,13 @@ export default function Services() {
                       }}
                       className="service-arrow-col"
                     >
+                      {/* The click bubbles to the row, which does the toggling */}
+                      <button
+                        type="button"
+                        className="service-toggle"
+                        aria-expanded={isMobileOpen}
+                        aria-label={`Details: ${s.title}`}
+                      >
                       <span
                         style={{
                           display: "inline-block",
@@ -373,6 +380,7 @@ export default function Services() {
                       >
                         →
                       </span>
+                      </button>
                     </div>
                   </div>
 
@@ -380,7 +388,7 @@ export default function Services() {
                   <div
                     style={{
                       maxHeight:
-                        isHovered || isMobileOpen ? "140px" : "0px",
+                        isHovered || isMobileOpen ? "var(--service-open, 140px)" : "0px",
                       opacity: isHovered || isMobileOpen ? 1 : 0,
                       overflow: "hidden",
                       transition:
@@ -412,6 +420,13 @@ export default function Services() {
       </div>
 
       <style>{`
+        .service-toggle {
+          padding: 0;
+          border: 0;
+          background: none;
+          color: inherit;
+          cursor: pointer;
+        }
         .desktop-fill-layer {
           background: #0F0F0E;
         }

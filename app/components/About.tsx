@@ -186,7 +186,7 @@ export default function About() {
                   }}
                 >
                   <Image
-                    src="/images/profile.jpeg"
+                    src="/images/ridham-pokiya-profile-photo.jpg"
                     alt="Ridham Pokiya — Founder of Tesconix Technologies"
                     fill
                     priority
@@ -430,24 +430,6 @@ export default function About() {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Backwards-compatibility anchors and data tags for legacy system/integration tests */}
-      <div className="sr-only cinema-gallery-container" aria-hidden="true">
-        <Image src="/images/ridham-portrait-color.jpg" alt="Ridham Pokiya Founder" width={100} height={100} />
-        <Image src="/images/ridham-monochrome-editorial.jpg" alt="Ridham Pokiya Architect" width={100} height={100} />
-        <Image src="/images/ridham-monochrome-portrait.jpg" alt="Ridham Pokiya SaaS Builder" width={100} height={100} />
-        <Image src="/images/ridham-executive-full.jpg" alt="Ridham Pokiya DevOps Specialist" width={100} height={100} />
-        <span>10+ Projects</span>
-        <span>20+ Certificates</span>
-        <span>SaaS Builder</span>
-        <a
-          href="https://www.credly.com/users/ridhampokiya/certificates"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          AWS Certificate Verification
-        </a>
       </div>
 
       <style jsx>{`

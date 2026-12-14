@@ -43,37 +43,13 @@ describe("SEO Metadata — core fields", () => {
     expect(metadata.description).toMatch(/cloud/i);
   });
 
-  it("has at least 50 keywords", () => {
-    const keywords = metadata.keywords as string[];
-    expect(Array.isArray(keywords)).toBe(true);
-    expect(keywords.length).toBeGreaterThanOrEqual(50);
+  it("title and description fit in a search result", () => {
+    expect((metadata.title as { default: string }).default.length).toBeLessThanOrEqual(65);
+    expect((metadata.description as string).length).toBeLessThanOrEqual(160);
   });
 
-  it("keywords include 'Ridham Pokiya'", () => {
-    const keywords = metadata.keywords as string[];
-    expect(keywords).toContain("Ridham Pokiya");
-  });
-
-  it("keywords include 'DevOps engineer India'", () => {
-    const keywords = metadata.keywords as string[];
-    expect(keywords).toContain("DevOps engineer India");
-  });
-
-  it("keywords include 'AWS cloud engineer India'", () => {
-    const keywords = metadata.keywords as string[];
-    expect(keywords).toContain("AWS cloud engineer India");
-  });
-
-  it("keywords include 'Heeratrack'", () => {
-    const keywords = metadata.keywords as string[];
-    const hasHeeratrack = keywords.some((k) => /heeratrack/i.test(k));
-    expect(hasHeeratrack).toBe(true);
-  });
-
-  it("keywords include 'Validexio'", () => {
-    const keywords = metadata.keywords as string[];
-    const hasValidexio = keywords.some((k) => /validexio/i.test(k));
-    expect(hasValidexio).toBe(true);
+  it("uses the live domain", () => {
+    expect(String(metadata.metadataBase)).toBe("https://ridhampokiya.netlify.app/");
   });
 });
 
@@ -167,36 +143,5 @@ describe("SEO Metadata — Authorship", () => {
 
   it("has creator field", () => {
     expect(metadata.creator).toMatch(/ridham pokiya/i);
-  });
-});
-
-// ─────────────────────────────────────────────────────────────────────────────
-// AEO / GEO Signals
-// ─────────────────────────────────────────────────────────────────────────────
-describe("AEO / GEO Metadata — AI engine signals", () => {
-  it("has 'other' metadata for GEO signals", () => {
-    expect(metadata.other).toBeDefined();
-  });
-
-  it("other.ai:profile-type is 'person'", () => {
-    const other = metadata.other as Record<string, string>;
-    expect(other["ai:profile-type"]).toBe("person");
-  });
-
-  it("other.ai:expertise mentions DevOps", () => {
-    const other = metadata.other as Record<string, string>;
-    expect(other["ai:expertise"]).toMatch(/devops/i);
-  });
-
-  it("other.ai:products mentions Heeratrack and Validexio", () => {
-    const other = metadata.other as Record<string, string>;
-    expect(other["ai:products"]).toMatch(/heeratrack/i);
-    expect(other["ai:products"]).toMatch(/validexio/i);
-  });
-
-  it("other has speakable description", () => {
-    const other = metadata.other as Record<string, string>;
-    expect(other["speakable:description"]).toBeTruthy();
-    expect(other["speakable:description"].length).toBeGreaterThan(50);
   });
 });

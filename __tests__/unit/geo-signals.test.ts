@@ -122,7 +122,7 @@ describe("GEO Entity Signals — white box unit tests", () => {
 
   it("includes portfolio URL signals", () => {
     const portfolioSignals = GEO_ENTITY_SIGNALS.filter((s) =>
-      /ridhampokiya\.vercel\.app/i.test(s)
+      /ridhampokiya\.netlify\.app/i.test(s)
     );
     expect(portfolioSignals.length).toBeGreaterThanOrEqual(3);
   });

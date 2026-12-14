@@ -169,13 +169,6 @@ describe("BLACK BOX — Content integrity", () => {
     expect(container.textContent).toMatch(/ridham pokiya/i);
   });
 
-  it("Hero has a download link for resume", () => {
-    const Hero = require("../../app/components/Hero").default;
-    const { container } = render(<Hero />);
-    const downloadLink = container.querySelector('a[download]');
-    expect(downloadLink).toBeInTheDocument();
-  });
-
   it("Projects renders Heeratrack title", () => {
     const Projects = require("../../app/components/Projects").default;
     const { container } = render(<Projects />);

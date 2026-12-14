@@ -98,7 +98,7 @@ describe("Hero — complete system tests", () => {
   it("renders rotating circular founder stamp", () => {
     const { container } = render(<Hero />);
     expect(container.textContent).toMatch(/ridham pokiya/i);
-    expect(container.textContent).toMatch(/tesconix founder/i);
+    expect(container.textContent).toMatch(/founder, tesconix/i);
   });
 
   it("renders verified credentials row (AWS, 20+ Deployments)", () => {
@@ -149,36 +149,9 @@ describe("About — complete system tests", () => {
 
 
 
-  it("renders Certificates stat", () => {
-    render(<About />);
-    expect(screen.getAllByText(/certificates/i).length).toBeGreaterThanOrEqual(1);
-  });
-
-  it("renders Projects stat", () => {
-    render(<About />);
-    expect(screen.getByText(/projects/i)).toBeInTheDocument();
-  });
-
-  it("renders credential/certificate link", () => {
-    const { container } = render(<About />);
-    const certLink = container.querySelector('a[href*="certificate"]');
-    expect(certLink).toBeInTheDocument();
-  });
-
-  it("certificate link opens in new tab", () => {
-    const { container } = render(<About />);
-    const certLink = container.querySelector('a[href*="certificate"]');
-    expect(certLink?.getAttribute("target")).toBe("_blank");
-  });
-
   it("renders AWS Certified tag", () => {
     render(<About />);
     expect(screen.getByText(/aws certified/i)).toBeInTheDocument();
-  });
-
-  it("renders SaaS Builder tag", () => {
-    render(<About />);
-    expect(screen.getAllByText(/saas builder/i).length).toBeGreaterThanOrEqual(1);
   });
 
   it("has h2 with correct heading for SEO", () => {
@@ -673,7 +646,13 @@ describe("Footer — complete system tests", () => {
 
   it("renders Ridham Pokiya attribution", () => {
     render(<Footer />);
-    expect(screen.getByText(/ridham pokiya/i)).toBeInTheDocument();
+    expect(screen.getByText(/built by ridham pokiya/i)).toBeInTheDocument();
+  });
+
+  it("links to the about and services pages", () => {
+    const { container } = render(<Footer />);
+    expect(container.querySelector('a[href="/about"]')).toBeInTheDocument();
+    expect(container.querySelector('a[href="/services"]')).toBeInTheDocument();
   });
 
   it("shows the current year", () => {

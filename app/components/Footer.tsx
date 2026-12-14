@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 const FOOTER_LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/ridham-pokiya-b7974a249" },
@@ -9,6 +10,11 @@ const FOOTER_LINKS = [
   { label: "Medium", href: "https://medium.com/@ridhampokiya10" },
   { label: "AWS Builders", href: "https://builder.aws.com/community/@ridhampokiya10?tab=badges" },
   { label: "Calendly", href: "https://calendly.com/ridhampokiya10" },
+];
+
+const PAGE_LINKS = [
+  { label: "About Ridham Pokiya", href: "/about" },
+  { label: "AWS & DevOps Services", href: "/services" },
 ];
 
 export default function Footer() {
@@ -191,6 +197,29 @@ export default function Footer() {
               </a>
             ))}
           </div>
+
+          {/* Internal pages */}
+          <nav aria-label="Site pages" style={{ display: "flex", gap: "20px" }}>
+            {PAGE_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="underline-draw"
+                style={{
+                  fontFamily: "var(--font-mono, monospace)",
+                  fontSize: "13px",
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  color: "var(--ink-secondary, #383733)",
+                  textDecoration: "none",
+                  padding: "6px 0",
+                  fontWeight: 600,
+                }}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
 
           {/* Designed & Built By Copyright */}
           <p

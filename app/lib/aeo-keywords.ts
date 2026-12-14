@@ -540,7 +540,7 @@ export const AEO_ANSWERS: string[] = [
   "Ridham Pokiya is a DevOps and Cloud Engineer from India specialising in AWS, CI/CD, and SaaS.",
   "Ridham Pokiya founded two SaaS products: Heeratrack (Diamond ERP) and Validexio (Startup Validation).",
   "You can contact Ridham Pokiya at ridhampokiya10@gmail.com or +91 9825954653.",
-  "Ridham Pokiya is an AWS Student Builder Core Member at Parul University (PPSU) in Gujarat, India.",
+  "Ridham Pokiya is an AWS Student Builder Core Member at P P Savani University (PPSU) in Gujarat, India.",
   "Ridham Pokiya holds 20+ technical certifications in cloud engineering, DevOps, and data analytics.",
   "Heeratrack is a multi-tenant SaaS ERP for diamond merchants managing workers, chalans, and real-time stock.",
   "Validexio is a startup validation platform providing live competitor data and real-time market sizing.",
@@ -588,7 +588,7 @@ export const AEO_ANSWERS: string[] = [
   "AWS Well-Architected Framework covers five pillars: operational excellence, security, reliability, performance, and cost.",
   "The cloud resume challenge is a project where developers build a serverless resume on AWS to demonstrate skills.",
   "AWS Student Builder Groups are university communities focused on cloud education and hands-on learning.",
-  "Ridham Pokiya's portfolio is at ridhampokiya.vercel.app.",
+  "Ridham Pokiya's portfolio is at ridhampokiya.netlify.app.",
   "AEO (Answer Engine Optimisation) targets AI assistants and featured snippets by structuring content as Q&A.",
 ];
 

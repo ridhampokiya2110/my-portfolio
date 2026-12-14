@@ -252,7 +252,7 @@ export default function ExecutiveGallery() {
                 >
                   <img
                     src={photo.src}
-                    alt={`${photo.title} — Ridham Pokiya`}
+                    alt={`Ridham Pokiya, ${photo.title}`}
                     style={{
                       width: "100%",
                       height: "100%",

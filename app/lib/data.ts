@@ -33,7 +33,7 @@ export const personalInfo = {
   calendly: "https://calendly.com/ridhampokiya10",
   resumeUrl: "/Resume.pdf",
   certificateUrl: "/certificate.pdf",
-  profileImage: "/profile.jpeg",
+  profileImage: "/images/ridham-pokiya-profile-photo.jpg",
 };
 
 export const stats = [
@@ -71,8 +71,7 @@ export const expertProfiles = [
 export const expertPhotos = [
   {
     id: "founder-portrait",
-    src: "/images/2.jpeg",
-    fallbackSrc: "/images/ridham-executive-full.jpg",
+    src: "/images/ridham-pokiya-portrait-black-and-white.jpg",
     number: "01",
     title: "Founder & CEO",
     role: "Leadership & Systems Strategy",
@@ -84,8 +83,7 @@ export const expertPhotos = [
   },
   {
     id: "cloud-architect-editorial",
-    src: "/images/4.jpeg",
-    fallbackSrc: "/images/ridham-monochrome-editorial.jpg",
+    src: "/images/ridham-pokiya-aws-cloud-devops-engineer.jpg",
     number: "02",
     title: "Cloud Solutions Architect",
     role: "Enterprise Systems Design",
@@ -97,8 +95,7 @@ export const expertPhotos = [
   },
   {
     id: "systems-engineer-portrait",
-    src: "/images/3.jpeg",
-    fallbackSrc: "/images/ridham-monochrome-portrait.jpg",
+    src: "/images/ridham-pokiya-headshot-black-and-white.jpg",
     number: "03",
     title: "Enterprise Systems Builder",
     role: "High-Throughput Engineering",

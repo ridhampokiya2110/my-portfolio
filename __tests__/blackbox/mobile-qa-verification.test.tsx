@@ -71,7 +71,7 @@ describe("Mobile QA Testing Suite (Black, Grey, White Box)", () => {
       expect(container.querySelector(".hero-right-col")).toBeInTheDocument();
       expect(container.querySelector(".hero-left-col")).toBeInTheDocument();
       expect(container.querySelector(".hero-mobile-portrait-wrapper")).toBeInTheDocument();
-      expect(container.querySelector("img[src*='1.jpeg']")).toBeInTheDocument();
+      expect(container.querySelector("img[src*='founder-tesconix-technologies.jpg']")).toBeInTheDocument();
       expect(screen.getByRole("link", { name: /book an architecture call/i })).toBeInTheDocument();
       expect(screen.getByRole("link", { name: /selected case studies/i })).toBeInTheDocument();
     });
@@ -118,7 +118,7 @@ describe("Mobile QA Testing Suite (Black, Grey, White Box)", () => {
 
     it("renders About section with grayscale portrait plate and bio", () => {
       const { container } = render(<About />);
-      expect(container.querySelector("img[src*='profile.jpeg']")).toBeInTheDocument();
+      expect(container.querySelector("img[src*='ridham-pokiya-profile-photo.jpg']")).toBeInTheDocument();
       expect(screen.getByText(/the man/i)).toBeInTheDocument();
       expect(screen.getByText(/the scenes/i)).toBeInTheDocument();
       expect(screen.getByText(/the person/i)).toBeInTheDocument();

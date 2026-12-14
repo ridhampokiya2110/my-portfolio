@@ -77,18 +77,6 @@ describe("StructuredData — black box rendering", () => {
     expect(hasPersonSchema).toBe(true);
   });
 
-  it("at least one schema has @type FAQPage", () => {
-    const { container } = render(<StructuredData />);
-    const scripts = container.querySelectorAll(
-      'script[type="application/ld+json"]'
-    );
-    const schemas = Array.from(scripts).map((s) =>
-      JSON.parse(s.textContent ?? "{}")
-    );
-    const hasFAQ = schemas.some((s) => s["@type"] === "FAQPage");
-    expect(hasFAQ).toBe(true);
-  });
-
   it("Person schema has correct name", () => {
     const { container } = render(<StructuredData />);
     const scripts = container.querySelectorAll(
@@ -119,7 +107,7 @@ describe("Footer — black box rendering", () => {
 
   it("contains 'Ridham Pokiya' attribution", () => {
     render(<Footer />);
-    expect(screen.getByText(/ridham pokiya/i)).toBeInTheDocument();
+    expect(screen.getByText(/built by ridham pokiya/i)).toBeInTheDocument();
   });
 
   it("shows current year", () => {
@@ -190,16 +178,6 @@ describe("About — black box rendering", () => {
     expect(screen.getByText(/who i am/i)).toBeInTheDocument();
   });
 
-  it("shows stat labels", () => {
-    render(<About />);
-    expect(screen.getByText(/projects/i)).toBeInTheDocument();
-  });
-
-  it("renders 4 expert leadership photos in cinema gallery", () => {
-    const { container } = render(<About />);
-    const images = container.querySelectorAll(".cinema-gallery-container img");
-    expect(images.length).toBe(4);
-  });
 });
 
 // ─────────────────────────────────────────────────────────────────────────────

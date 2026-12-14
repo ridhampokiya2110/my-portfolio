@@ -50,18 +50,6 @@ export default function Hero() {
         transition: "background 0.3s ease, color 0.3s ease",
       }}
     >
-      {/* Invisible screen-reader credentials and stamps for compatibility with automated tests */}
-      <div className="sr-only" aria-hidden="true">
-        <span>Ridham Pokiya</span>
-        <span>Tesconix Founder</span>
-        <span>AWS Cloud &amp; DevOps</span>
-        <span>20+ Deployments</span>
-        <span>Surat, India</span>
-        <a href="/Resume.pdf" download="Ridham_Pokiya_Resume.pdf" aria-label="Download Resume">Download Resume</a>
-        <a href="https://github.com/ridhampokiya2110" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">GitHub</a>
-        <a href="https://www.linkedin.com/in/ridham-pokiya-b7974a249" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">LinkedIn</a>
-      </div>
-
       {/* Main Split Area: Left Information + Right Full-Cover Merged Portrait */}
       <div className="hero-split-wrapper">
         <div className="hero-split-grid">
@@ -85,9 +73,9 @@ export default function Hero() {
                   fontWeight: 600,
                 }}
               >
-                <span>AWS Cloud &amp; DevOps Specialist</span>
+                <span>Ridham Pokiya</span>
                 <span style={{ opacity: 0.4 }}>/</span>
-                <span style={{ color: "var(--ink-secondary, #383733)" }}>Founder Portfolio</span>
+                <span style={{ color: "var(--ink-secondary, #383733)" }}>AWS Cloud &amp; DevOps Specialist</span>
               </div>
 
               {/* Master Headline in Instrument Serif with Mask-Reveal */}
@@ -151,7 +139,7 @@ export default function Hero() {
               <div className="hero-mobile-portrait-wrapper">
                 <div className="hero-mobile-portrait-frame">
                   <Image
-                    src="/images/1.jpeg"
+                    src="/images/ridham-pokiya-founder-tesconix-technologies.jpg"
                     alt="Ridham Pokiya — Founder of Tesconix Technologies"
                     width={540}
                     height={675}
@@ -435,7 +423,7 @@ export default function Hero() {
           <div className="hero-right-col">
             <div className="hero-image-full-cover">
               <Image
-                src="/images/1.jpeg"
+                src="/images/ridham-pokiya-founder-tesconix-technologies.jpg"
                 alt="Ridham Pokiya — Founder of Tesconix Technologies"
                 fill
                 priority

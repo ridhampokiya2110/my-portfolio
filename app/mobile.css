@@ -44,7 +44,8 @@
 
   /* The stone already names the section you are in. */
   main > section .header-left-col > p:first-child,
-  main #contact p:has(+ h2) {
+  main #contact p:has(+ h2),
+  main #contact p:has(+ .contact-cast) {
     display: none;
   }
 

@@ -891,3 +891,49 @@ describe("Certificates", () => {
     expect(button).toHaveAttribute("aria-expanded", "true");
   });
 });
+
+// ═══════════════════════════════════════════════════════════════════════
+// Memoji and gem buddy
+// ═══════════════════════════════════════════════════════════════════════
+import Memoji from "../../app/components/Memoji";
+import GemBuddy from "../../app/components/GemBuddy";
+
+describe("Memoji", () => {
+  it("is the tesconix.com Memoji: polo with the Tesconix mark", () => {
+    const { container } = render(<Memoji label="Memoji of Ridham Pokiya" />);
+    expect(screen.getByRole("img", { name: "Memoji of Ridham Pokiya" })).toBeInTheDocument();
+    expect(container.textContent).toContain("TESCONIX");
+    expect(container.querySelector("svg")?.getAttribute("viewBox")).toBe("0 0 200 220");
+  });
+
+  it("crops to head and shoulders like the guide button", () => {
+    const { container } = render(<Memoji crop />);
+    const svg = container.querySelector("svg")!;
+    expect(svg.getAttribute("viewBox")).toBe("22 18 156 168");
+    expect(svg.getAttribute("aria-hidden")).toBe("true");
+  });
+
+  it("gives every drawing its own gradient ids", () => {
+    const { container } = render(
+      <>
+        <Memoji />
+        <Memoji />
+      </>
+    );
+    const ids = [...container.querySelectorAll("[id]")].map((e) => e.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("appears in About and Contact, and the gem buddy is decorative", () => {
+    const about = render(<About />);
+    expect(about.container.querySelector(".about-memoji svg")).not.toBeNull();
+    about.unmount();
+    const contact = render(<Contact />);
+    const cast = contact.container.querySelector(".contact-cast")!;
+    expect(cast.getAttribute("aria-hidden")).toBe("true");
+    expect(cast.querySelectorAll("svg")).toHaveLength(2);
+    contact.unmount();
+    const { container } = render(<GemBuddy />);
+    expect(container.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
+  });
+});

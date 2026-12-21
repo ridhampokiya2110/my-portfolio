@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./spectrum.css";
 import "./mobile.css";
+import "./facets.css";
 import StyledJsxRegistry from "./registry";
 import StructuredData from "./components/StructuredData";
 import SmoothScroll from "./components/SmoothScroll";

@@ -1,0 +1,292 @@
+/*
+ * Facets: the page is lit like a cut stone.
+ *
+ * 1. Light through the stone. Each section carries a few crisp rays of light
+ *    in its own gem colour and its two neighbours on the colour wheel, fanned
+ *    from a corner off the page. They tilt a little as the section scrolls by.
+ *
+ * 2. Cut cards. Cards lose their rounded corners and soft grey shadows. Two
+ *    opposite corners are cut off like the girdle of a stone, the cut edges
+ *    catch the section colour, and a glint of light runs round the edge as
+ *    the card passes through the screen.
+ */
+
+@property --beam {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --glint {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 200deg;
+}
+
+/* ── 1. Light through the stone ─────────────────────────────────────── */
+
+main > section:not(#hero) {
+  isolation: isolate;
+  --ray: oklch(0.62 0.16 var(--hue) / 0.075);
+  --ray-warm: oklch(0.7 0.15 calc(var(--hue) + 38) / 0.06);
+  --ray-cool: oklch(0.6 0.15 calc(var(--hue) - 38) / 0.06);
+}
+[data-theme="dark"] main > section:not(#hero),
+main > #contact {
+  --ray: oklch(0.72 0.15 var(--hue) / 0.085);
+  --ray-warm: oklch(0.78 0.13 calc(var(--hue) + 38) / 0.06);
+  --ray-cool: oklch(0.7 0.14 calc(var(--hue) - 38) / 0.065);
+}
+
+main > section:not(#hero)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: conic-gradient(
+    from calc(196deg + var(--beam)) at 104% -6%,
+    transparent 0deg,
+    var(--ray-cool) 0deg 2.2deg,
+    transparent 2.2deg 7deg,
+    var(--ray) 7deg 7.6deg,
+    transparent 7.6deg 11deg,
+    var(--ray) 11deg 15.5deg,
+    transparent 15.5deg 17deg,
+    var(--ray-warm) 17deg 17.5deg,
+    transparent 17.5deg 24deg,
+    var(--ray-warm) 24deg 27deg,
+    transparent 27deg 33deg,
+    var(--ray-cool) 33deg 33.6deg,
+    transparent 33.6deg 360deg
+  );
+  -webkit-mask-image: radial-gradient(130% 95% at 100% 0%, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 80%);
+  mask-image: radial-gradient(130% 95% at 100% 0%, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 80%);
+}
+
+/* Alternate sides, so the light seems to come through different facets. */
+main > section:not(#hero):nth-of-type(even)::before {
+  transform: scaleX(-1);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main > section:not(#hero)::before {
+      animation: facet-beam linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes facet-beam {
+  from { --beam: -7deg; }
+  to { --beam: 7deg; }
+}
+
+/* ── 2. Cut cards ───────────────────────────────────────────────────── */
+
+main #work .case-study-card,
+main #products .product-card,
+main #approach .approach-step-card,
+main #side-projects .lab-card,
+main #books .book-showcase-card,
+main #contact .contact-profile-card,
+main #contact .direct-contact-card {
+  --cut: 18px;
+  --gem-fill: var(--canvas-surface);
+  --gem-line: var(--border-hairline);
+  --gem-edge: var(--accent);
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background:
+    linear-gradient(135deg, var(--gem-edge) calc(50% + 0.8px), transparent 0) top left / var(--cut) var(--cut) no-repeat border-box,
+    linear-gradient(-45deg, var(--gem-edge) calc(50% + 0.8px), transparent 0) bottom right / var(--cut) var(--cut) no-repeat border-box,
+    linear-gradient(var(--gem-fill), var(--gem-fill)) padding-box,
+    conic-gradient(
+      from var(--glint),
+      var(--gem-line) 0deg 232deg,
+      var(--accent) 268deg,
+      oklch(0.8 0.14 calc(var(--hue) + 60)) 286deg,
+      oklch(0.85 0.1 calc(var(--hue) + 120)) 298deg,
+      var(--gem-line) 330deg 360deg
+    ) border-box !important;
+  -webkit-clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+
+/* Smaller pieces get a smaller cut. */
+main #contact .contact-profile-card,
+main #side-projects .lab-card {
+  --cut: 12px;
+}
+main #work .case-study-card,
+main #products .product-card,
+main #books .book-showcase-card {
+  --cut: 26px;
+}
+
+/* Cards that keep their own surface colour. */
+main #work .case-study-card[style*="inverted-surface"] {
+  --gem-fill: var(--inverted-surface, #0F172A);
+  --gem-line: var(--border-strong);
+}
+main #products .product-card[style*="inverted-canvas"] {
+  --gem-fill: var(--inverted-canvas, #07090E);
+  --gem-line: var(--border-strong);
+}
+main #products .product-card[style*="validexio-bg"] {
+  --gem-fill: var(--validexio-bg, #0F172A);
+  --gem-line: var(--border-strong);
+}
+main #approach .approach-step-card.card-active {
+  --gem-fill: var(--canvas-muted);
+  --gem-line: var(--accent);
+}
+
+/*
+ * On wider screens the experience, skill and writing lists are cards too.
+ * Phones show them as a thread, columns and a contents list instead.
+ */
+@media (min-width: 820px) {
+  main #experience .experience-card,
+  main #skills .skill-card,
+  main #blog .writing-item-row {
+    --cut: 14px;
+    --gem-fill: var(--canvas-surface);
+    --gem-line: var(--border-hairline);
+    --gem-edge: var(--accent);
+    border: 1px solid transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background:
+      linear-gradient(135deg, var(--gem-edge) calc(50% + 0.8px), transparent 0) top left / var(--cut) var(--cut) no-repeat border-box,
+      linear-gradient(-45deg, var(--gem-edge) calc(50% + 0.8px), transparent 0) bottom right / var(--cut) var(--cut) no-repeat border-box,
+      linear-gradient(var(--gem-fill), var(--gem-fill)) padding-box,
+      conic-gradient(
+        from var(--glint),
+        var(--gem-line) 0deg 232deg,
+        var(--accent) 268deg,
+        oklch(0.8 0.14 calc(var(--hue) + 60)) 286deg,
+        oklch(0.85 0.1 calc(var(--hue) + 120)) 298deg,
+        var(--gem-line) 330deg 360deg
+      ) border-box !important;
+    -webkit-clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  }
+}
+
+/* The glint runs once round the edge as the card crosses the screen. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main #work .case-study-card,
+    main #products .product-card,
+    main #approach .approach-step-card,
+    main #side-projects .lab-card,
+    main #books .book-showcase-card,
+    main #contact .contact-profile-card,
+    main #contact .direct-contact-card,
+    main #experience .experience-card,
+    main #skills .skill-card,
+    main #blog .writing-item-row {
+      animation-name: facet-glint;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes facet-glint {
+  from { --glint: 120deg; }
+  to { --glint: 480deg; }
+}
+
+/* With a mouse, the glint also follows the pointer into a card. */
+@media (hover: hover) and (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  main #contact .contact-profile-card:hover,
+  main #contact .direct-contact-card:hover,
+  main #blog .writing-item-row:hover,
+  main #side-projects .lab-card:hover {
+    --gem-line: color-mix(in oklch, var(--accent) 55%, var(--border-hairline));
+  }
+}
+
+/* On phones these cards sit on sideways shelves: they keep their tilt, and
+   the glint runs as each one is swiped across. */
+@supports (animation-timeline: view(inline)) {
+  @media (max-width: 819px) and (prefers-reduced-motion: no-preference) {
+    main #approach .approach-step-card,
+    main #side-projects .lab-card {
+      animation-name: facet-turn, facet-glint;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view(inline), view(inline);
+      animation-range: normal;
+    }
+    main #products .product-card {
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+/* ── 3. The cast: Ridham's Memoji and the gem buddy ─────────────────── */
+
+/* About: the Memoji sits on the corner of the photo, in the same rounded
+   tile as the guide button on tesconix.com. */
+main #about .about-memoji {
+  position: absolute;
+  right: clamp(-28px, -2vw, -12px);
+  bottom: clamp(8px, 3vw, 28px);
+  z-index: 3;
+  width: clamp(104px, 30%, 150px);
+  aspect-ratio: 1;
+  padding: 6px 6px 0;
+  overflow: hidden;
+  border: 3px solid #fff;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #E6F4EC, #E4EFF2);
+  box-shadow: 0 18px 40px -14px rgb(14 124 90 / 0.45);
+  rotate: 4deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  main #about .about-memoji {
+    transition: rotate 0.4s cubic-bezier(0.22, 1, 0.36, 1), scale 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  main #about .about-memoji:hover {
+    rotate: -2deg;
+    scale: 1.06;
+  }
+}
+
+/* Contact: Ridham's Memoji stands on the heading's rule, with the
+   stone from the phone rail bobbing beside him. */
+main #contact .contact-head {
+  position: relative;
+}
+main #contact .contact-cast {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  width: 168px;
+  margin: 0 0 14px;
+  pointer-events: none;
+}
+main #contact .contact-cast-me {
+  flex: 0 0 68%;
+  margin-bottom: -1px;
+}
+main #contact .contact-cast-buddy {
+  flex: 1;
+  margin-bottom: 18%;
+}
+@media (min-width: 900px) {
+  main #contact .contact-head {
+    padding-right: clamp(240px, 26vw, 360px);
+  }
+  main #contact .contact-cast {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: clamp(240px, 25vw, 340px);
+    margin: 0;
+  }
+}

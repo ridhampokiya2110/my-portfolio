@@ -3,6 +3,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Memoji from "./Memoji";
 import { motion, useReducedMotion } from "framer-motion";
 
 interface FactRow {
@@ -216,6 +217,11 @@ export default function About() {
                     zIndex: 2,
                   }}
                 />
+              </div>
+
+              {/* The Memoji from tesconix.com, stuck on the corner of the photo */}
+              <div className="about-memoji">
+                <Memoji crop />
               </div>
 
               {/* Portrait Caption */}

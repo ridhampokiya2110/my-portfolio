@@ -4,6 +4,7 @@
  * visibly shows that content. Only state facts here that the site also shows.
  */
 import { DESCRIPTION, FULL_NAME, PERSON_ID, PHOTOS, SITE_URL, jsonLd } from "../lib/site";
+import { CERTIFICATE_PDF, ISSUERS } from "../lib/certificates";
 
 const ORG_ID = "https://www.tesconix.com/#organization";
 
@@ -42,6 +43,17 @@ const personSchema = {
     alternateName: "PPSU",
     url: "https://ppsu.ac.in",
   },
+  // Course certificates exactly as listed in public/certificate.pdf and the Certificates section.
+  hasCredential: ISSUERS.flatMap((issuer) =>
+    issuer.certificates.map((c) => ({
+      "@type": "EducationalOccupationalCredential",
+      name: c.title,
+      credentialCategory: "certificate",
+      dateCreated: c.date,
+      recognizedBy: { "@type": "Organization", name: issuer.name },
+      url: c.verify ?? `${SITE_URL}${CERTIFICATE_PDF}#page=${c.page}`,
+    }))
+  ),
   knowsAbout: [
     "DevOps",
     "Amazon Web Services",

@@ -19,9 +19,10 @@ main > #products { --hue: 12; }        /* ruby */
 main > #approach { --hue: 40; }        /* spessartite */
 main > #about { --hue: 62; }           /* topaz */
 main > #experience { --hue: 118; }     /* peridot */
-main > #skills { --hue: 145; }         /* jade */
-main > #blog { --hue: 165; }           /* emerald */
-main > #side-projects { --hue: 200; }  /* aquamarine */
+main > #skills { --hue: 142; }         /* jade */
+main > #certificates { --hue: 160; }   /* emerald */
+main > #blog { --hue: 180; }           /* chrysoprase */
+main > #side-projects { --hue: 205; }  /* aquamarine */
 main > #books { --hue: 232; }          /* blue topaz */
 main > #contact { --hue: 264; }        /* sapphire again: the stone is finished */
 

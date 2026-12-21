@@ -14,6 +14,7 @@ export const CHAPTERS = [
   { id: "about", name: "About" },
   { id: "experience", name: "Experience" },
   { id: "skills", name: "Skills" },
+  { id: "certificates", name: "Certificates" },
   { id: "blog", name: "Writing" },
   { id: "side-projects", name: "Lab" },
   { id: "books", name: "The book" },

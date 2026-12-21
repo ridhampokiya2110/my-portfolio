@@ -1,0 +1,190 @@
+"use client";
+
+import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { CERTIFICATE_COUNT, CERTIFICATE_PDF, ISSUERS } from "../lib/certificates";
+import styles from "./Certificates.module.css";
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const SHOWN_ON_PHONES = 3;
+
+const monthYear = (iso: string) => {
+  const [year, month] = iso.split("-");
+  return `${MONTHS[Number(month) - 1]} ${year}`;
+};
+
+export default function Certificates() {
+  const shouldReduceMotion = useReducedMotion();
+  const [openIssuers, setOpenIssuers] = useState<string[]>([]);
+
+  const maskTransition = {
+    duration: shouldReduceMotion ? 0 : 0.8,
+    ease: [0.22, 1, 0.36, 1] as const,
+  };
+
+  return (
+    <section
+      id="certificates"
+      style={{
+        position: "relative",
+        background: "var(--canvas)",
+        color: "var(--ink)",
+        paddingTop: "clamp(64px, 8vw, 120px)",
+        paddingBottom: "clamp(64px, 8vw, 120px)",
+        borderBottom: "1px solid var(--border-hairline)",
+      }}
+    >
+      <div style={{ maxWidth: "1360px", margin: "0 auto", padding: "0 clamp(20px, 4vw, 56px)" }}>
+        {/* Section header: same structure as the other sections */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(12, 1fr)",
+            gap: "24px",
+            alignItems: "end",
+            paddingBottom: "clamp(32px, 4.5vw, 56px)",
+            borderBottom: "1px solid var(--border-hairline)",
+            marginBottom: "clamp(36px, 5vw, 64px)",
+          }}
+        >
+          <div style={{ gridColumn: "span 12" }} className="header-left-col certificates-head">
+            <p
+              style={{
+                fontFamily: "var(--font-mono, monospace)",
+                fontSize: "clamp(12px, 0.95vw, 13.5px)",
+                letterSpacing: "0.2em",
+                textTransform: "uppercase",
+                color: "var(--ink-muted)",
+                marginBottom: "16px",
+                fontWeight: 600,
+              }}
+            >
+              Certificates / Training record
+            </p>
+
+            <h2
+              style={{
+                fontFamily: "var(--font-serif, 'Instrument Serif', Georgia, serif)",
+                fontSize: "clamp(2.75rem, 6vw, 5.5rem)",
+                lineHeight: 1.02,
+                fontWeight: 400,
+                letterSpacing: "-0.025em",
+                color: "var(--ink)",
+                margin: 0,
+              }}
+            >
+              <motion.div
+                initial="hidden"
+                whileInView="shown"
+                viewport={{ once: true, amount: 0.2 }}
+                style={{ overflow: "hidden", paddingBottom: "0.05em" }}
+              >
+                <motion.div
+                  variants={{ hidden: { y: "105%" }, shown: { y: 0 } }}
+                  transition={maskTransition}
+                >
+                  Learning, on the{" "}
+                  <span style={{ fontStyle: "italic", color: "var(--accent)" }}>record</span>.
+                </motion.div>
+              </motion.div>
+            </h2>
+          </div>
+
+          <div style={{ gridColumn: "span 12" }} className="header-right-col certificates-sub">
+            <p
+              style={{
+                fontFamily: "var(--font-body, -apple-system, sans-serif)",
+                fontSize: "clamp(18px, 1.35vw, 22px)",
+                lineHeight: 1.55,
+                color: "var(--ink-secondary)",
+                margin: 0,
+                maxWidth: "520px",
+              }}
+            >
+              {CERTIFICATE_COUNT} course certificates from Amazon Web Services, IBM, the University of
+              Pennsylvania and others. Each one opens the original, and most can be checked with the issuer.
+            </p>
+          </div>
+        </div>
+
+        <div className={styles.groups}>
+          {ISSUERS.map((issuer, index) => {
+            const total = issuer.certificates.length;
+            const long = total > SHOWN_ON_PHONES;
+            const open = openIssuers.includes(issuer.name);
+            const listId = `certificates-${issuer.name.toLowerCase().replace(/\W+/g, "-")}`;
+
+            return (
+              <div key={issuer.name} className={`${styles.group} ${index === 0 ? styles.main : styles.minor}`}>
+                <h3 className={styles.issuer}>
+                  {issuer.name}
+                  <span className={styles.count}>
+                    {total} {total === 1 ? "certificate" : "certificates"}
+                  </span>
+                </h3>
+
+                <div>
+                  <ul id={listId} className={`${styles.list} ${long && !open ? styles.collapsed : ""}`}>
+                    {issuer.certificates.map((c) => (
+                      <li key={`${c.title}-${c.page}`} className={styles.item}>
+                        <a
+                          className={styles.title}
+                          href={`${CERTIFICATE_PDF}#page=${c.page}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {c.title}
+                        </a>
+                        <span className={styles.meta}>
+                          {c.via}, <time dateTime={c.date}>{monthYear(c.date)}</time>
+                        </span>
+                        {c.verify && (
+                          <a
+                            className={styles.verify}
+                            href={c.verify}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Verify ${c.title}`}
+                          >
+                            Verify
+                          </a>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+
+                  {long && (
+                    <button
+                      type="button"
+                      className={styles.more}
+                      aria-expanded={open}
+                      aria-controls={listId}
+                      onClick={() =>
+                        setOpenIssuers((list) =>
+                          open ? list.filter((n) => n !== issuer.name) : [...list, issuer.name]
+                        )
+                      }
+                    >
+                      {open ? "Show fewer" : `Show all ${total} from ${issuer.name}`}
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <a className={styles.pdf} href={CERTIFICATE_PDF} target="_blank" rel="noopener noreferrer">
+          Open all certificates (PDF)
+        </a>
+      </div>
+
+      <style>{`
+        @media (min-width: 900px) {
+          .certificates-head { grid-column: span 7 !important; }
+          .certificates-sub { grid-column: span 5 !important; display: flex; justify-content: flex-end; text-align: right; }
+        }
+      `}</style>
+    </section>
+  );
+}

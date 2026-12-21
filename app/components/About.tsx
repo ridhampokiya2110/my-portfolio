@@ -13,7 +13,7 @@ interface FactRow {
 const FACTS: FactRow[] = [
   { label: "Based in", value: "Surat, India · working with founders & CTOs globally" },
   { label: "Focus", value: "AWS cloud, DevOps, CI/CD automation, custom software, SaaS" },
-  { label: "Credentials", value: "AWS Student Builder Group core member (PPSU)" },
+  { label: "Credentials", value: "AWS Student Builder Group core member (PPSU), and 29 course certificates from AWS, IBM and the University of Pennsylvania" },
   { label: "Writing", value: "Dev.to (Verified Contributor), Medium, AWS Builders" },
   { label: "Availability", value: "Available for enterprise architecture & high-throughput SaaS builds" },
 ];

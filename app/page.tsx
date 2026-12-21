@@ -9,6 +9,7 @@ import About from "./components/About";
 import ExecutiveGallery from "./components/ExecutiveGallery";
 import Experience from "./components/Experience";
 import Skills from "./components/Skills";
+import Certificates from "./components/Certificates";
 import Blog from "./components/Blog";
 import SideProjects from "./components/SideProjects";
 import Books from "./components/Books";
@@ -41,6 +42,7 @@ export default function Page() {
         <About />
         <Experience />
         <Skills />
+        <Certificates />
         <Blog />
         <SideProjects />
         <Books />

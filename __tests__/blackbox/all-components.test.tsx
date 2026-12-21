@@ -790,7 +790,7 @@ describe("StoneRail", () => {
     fireEvent.keyDown(slider, { key: "ArrowRight" });
     expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 2000, behavior: "instant" });
     fireEvent.keyDown(slider, { key: "End" });
-    expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 12000, behavior: "instant" });
+    expect(window.scrollTo).toHaveBeenLastCalledWith({ top: CHAPTERS.length * 1000, behavior: "instant" });
   });
 
   it("ignores keys that are not its own", () => {
@@ -846,5 +846,48 @@ describe("About — honest credentials", () => {
   it("does not claim an AWS certification Ridham does not hold", () => {
     const { container } = render(<About />);
     expect(container.textContent).not.toMatch(/aws certified/i);
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// CERTIFICATES — must match public/certificate.pdf exactly
+// ─────────────────────────────────────────────────────────────────────────────
+import Certificates from "../../app/components/Certificates";
+import { CERTIFICATE_COUNT, ISSUERS } from "../../app/lib/certificates";
+
+describe("Certificates", () => {
+  const all = ISSUERS.flatMap((i) => i.certificates);
+
+  it("lists the 29 certificates in the PDF, one per PDF page except the duplicate", () => {
+    expect(CERTIFICATE_COUNT).toBe(29);
+    const pages = all.map((c) => c.page).sort((a, b) => a - b);
+    expect(new Set(pages).size).toBe(29);
+    // Page 6 repeats page 5 (same course, same verify code).
+    expect(pages).toEqual(Array.from({ length: 30 }, (_, i) => i + 1).filter((p) => p !== 6));
+  });
+
+  it("renders every certificate with a link to its PDF page", () => {
+    const { container } = render(<Certificates />);
+    all.forEach((c) => {
+      expect(container.querySelector(`a[href="/certificate.pdf#page=${c.page}"]`)).toHaveTextContent(c.title);
+    });
+  });
+
+  it("offers verify links only to the issuers' own sites", () => {
+    const { container } = render(<Certificates />);
+    const links = [...container.querySelectorAll<HTMLAnchorElement>('a[aria-label^="Verify"]')];
+    expect(links).toHaveLength(all.filter((c) => c.verify).length);
+    links.forEach((a) => {
+      expect(a.href).toMatch(/^https:\/\/(coursera\.org|www\.credly\.com)\//);
+      expect(a.rel).toContain("noopener");
+    });
+  });
+
+  it("opens the long list on phones with a labelled button", () => {
+    render(<Certificates />);
+    const button = screen.getByRole("button", { name: /show all 21 from amazon web services/i });
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(button);
+    expect(button).toHaveAttribute("aria-expanded", "true");
   });
 });

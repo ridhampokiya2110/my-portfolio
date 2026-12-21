@@ -35,6 +35,7 @@ export default function StoneRail() {
   const [held, setHeld] = useState<number | null>(null);
   const [hint, setHint] = useState(false);
 
+  const rootRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const carrierRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
@@ -50,6 +51,20 @@ export default function StoneRail() {
     let end = 1;
     let frame = 0;
     let roundness = 0;
+    // Each section's own colours, read from the spectrum stylesheet.
+    const COPIED = ["--accent", "--canvas", "--ink", "--border-hairline", "--border-strong"];
+    let looks: { hue: number; canvas: string; vars: string[] }[] = [];
+    let heroCanvas = "";
+    let painted = "";
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    const lookOf = (el: Element | null) => {
+      const style = el ? getComputedStyle(el) : null;
+      return {
+        hue: Number(style?.getPropertyValue("--hue")) || 264,
+        canvas: style?.getPropertyValue("--canvas").trim() ?? "",
+        vars: COPIED.map((name) => style?.getPropertyValue(name).trim() ?? ""),
+      };
+    };
 
     const measure = () => {
       tops = CHAPTERS.map(({ id }) => {
@@ -57,17 +72,25 @@ export default function StoneRail() {
         return el ? el.getBoundingClientRect().top + window.scrollY : Infinity;
       });
       end = document.documentElement.scrollHeight - window.innerHeight;
+      looks = CHAPTERS.map(({ id }) => lookOf(document.getElementById(id)));
+      heroCanvas = lookOf(document.getElementById("hero")).canvas;
+      painted = "";
       schedule();
     };
 
     const paint = () => {
       frame = 0;
-      if (!phone.matches) return;
       const y = window.scrollY;
       const eye = y + window.innerHeight * 0.4;
 
       let now = 0;
       while (now < LAST && tops[now + 1] <= eye) now++;
+
+      // The browser's own bar takes the colour of the section under it.
+      const under = y + 40 < tops[0] ? heroCanvas : looks[now]?.canvas;
+      if (meta && under && meta.content !== under) meta.content = under;
+
+      if (!phone.matches) return;
       // The last section may be too short to ever reach the reading line.
       if (end > 0 && y >= end - 4) now = LAST;
       const next = now < LAST ? tops[now + 1] : end + window.innerHeight * 0.4;
@@ -85,6 +108,14 @@ export default function StoneRail() {
       if (doneRef.current) doneRef.current.style.transform = `scaleX(${share})`;
 
       const shown = heldRef.current ?? now;
+      const look = looks[shown];
+      // The strip wears the colours of the section it sits over.
+      const key = `${shown}|${look?.vars.join()}`;
+      if (look && rootRef.current && painted !== key) {
+        painted = key;
+        const root = rootRef.current;
+        COPIED.forEach((name, i) => root.style.setProperty(name, look.vars[i]));
+      }
       const cut = facetsCut(shown + 1, CHAPTERS.length);
       const goal = shown / LAST;
       roundness = still ? goal : roundness + (goal - roundness) * 0.18;
@@ -96,10 +127,10 @@ export default function StoneRail() {
         const el = facetRefs.current[i];
         if (!el) return;
         const done = i < cut;
-        const fill = facetFill(i, done, turn);
+        const fill = facetFill(i, done, turn, look?.hue);
         el.setAttribute("points", corners.map((c) => points[c]).join(" "));
-        el.setAttribute("fill", fill);
-        el.setAttribute("stroke", done ? "#FFFFFF" : fill);
+        el.style.fill = fill;
+        el.style.stroke = done ? "#FFFFFF" : fill;
       });
       if (Math.abs(goal - roundness) > 0.004) schedule();
     };
@@ -115,9 +146,13 @@ export default function StoneRail() {
     if (main) watcher?.observe(main);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", measure);
+    // Light and dark themes change every section's colours.
+    const themes = typeof MutationObserver === "undefined" ? null : new MutationObserver(measure);
+    themes?.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     return () => {
       cancelAnimationFrame(frame);
       watcher?.disconnect();
+      themes?.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", measure);
     };
@@ -214,7 +249,7 @@ export default function StoneRail() {
   const complete = shown === LAST;
 
   return (
-    <div className={`stone-rail ${styles.root}`}>
+    <div ref={rootRef} className={`stone-rail ${styles.root}`}>
       <div className={`${styles.veil} ${held !== null ? styles.veilOn : ""}`} aria-hidden="true">
         <ol
           className={styles.drum}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./spectrum.css";
 import "./mobile.css";
 import StyledJsxRegistry from "./registry";
 import StructuredData from "./components/StructuredData";

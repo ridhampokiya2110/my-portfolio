@@ -68,21 +68,29 @@ export function stonePoints(roundness: number, turn: number): Point[] {
   ];
 }
 
-const POLISHED = ["#12307F", "#2563EB", "#5B93F7", "#B9D3FD", "#FFFFFF"];
+/** Polished facets take the colour of the light passing through: one hue, five depths. */
+const polished = (hue: number) => [
+  `oklch(0.32 0.13 ${hue})`,
+  `oklch(0.5 0.17 ${hue})`,
+  `oklch(0.68 0.13 ${hue})`,
+  `oklch(0.87 0.06 ${hue})`,
+  "#FFFFFF",
+];
 const UNCUT = ["#6E7889", "#7F899A", "#929BAB"];
 
 /** Light is fixed and the stone turns, so facets flash as they pass it. */
-export function facetFill(index: number, cut: boolean, turn: number): string {
+export function facetFill(index: number, cut: boolean, turn: number, hue = 264): string {
   const { faces } = FACETS[index];
   if (!cut) {
     const grain = Math.cos((faces ?? 0.6) * 2 + 0.9);
     return UNCUT[Math.round(((grain + 1) / 2) * (UNCUT.length - 1))];
   }
-  if (faces === null) return "#D6E5FF";
+  if (faces === null) return `oklch(0.93 0.04 ${hue})`;
   const direct = Math.cos(faces + turn + 2.2);
   const bounced = Math.cos(faces * 3 - turn * 2 + index);
   const light = (direct * 0.55 + bounced * 0.45 + 1) / 2;
-  return POLISHED[Math.min(POLISHED.length - 1, Math.floor(light * POLISHED.length))];
+  const tones = polished(hue);
+  return tones[Math.min(tones.length - 1, Math.floor(light * tones.length))];
 }
 
 /** Facets finished when `chapter` of `total` is reached. */

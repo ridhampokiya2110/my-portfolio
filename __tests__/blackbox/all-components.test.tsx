@@ -151,9 +151,9 @@ describe("About — complete system tests", () => {
 
 
 
-  it("renders AWS Certified tag", () => {
+  it("lists the AWS Student Builder credential", () => {
     render(<About />);
-    expect(screen.getByText(/aws certified/i)).toBeInTheDocument();
+    expect(screen.getByText(/aws student builder group core member/i)).toBeInTheDocument();
   });
 
   it("has h2 with correct heading for SEO", () => {
@@ -839,5 +839,12 @@ describe("CustomCursor — complete system tests", () => {
     const { container } = render(<CustomCursor />);
     const dots = container.querySelectorAll(".cur-dot");
     expect(dots.length).toBe(1);
+  });
+});
+
+describe("About — honest credentials", () => {
+  it("does not claim an AWS certification Ridham does not hold", () => {
+    const { container } = render(<About />);
+    expect(container.textContent).not.toMatch(/aws certified/i);
   });
 });

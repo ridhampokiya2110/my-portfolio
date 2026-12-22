@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { personalInfo } from "../lib/data";
 import Memoji from "./Memoji";
@@ -447,7 +448,17 @@ export default function Contact() {
                         minWidth: 0,
                       }}
                     >
-                      {profile.handle}
+                      {/* A long handle may wrap, but only after an underscore. */}
+                      {profile.handle.split("_").map((part, i, all) => (
+                        <Fragment key={i}>
+                          {part}
+                          {i < all.length - 1 && (
+                            <>
+                              _<wbr />
+                            </>
+                          )}
+                        </Fragment>
+                      ))}
                     </span>
                   </div>
 

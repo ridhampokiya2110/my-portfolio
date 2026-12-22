@@ -801,3 +801,34 @@ main #side-projects .lab-bench[data-pinned="false"] [data-panel] {
     border-color: var(--accent);
   }
 }
+
+/* ── Book: a smaller cover on phones ── */
+/* Full width, the cover filled a whole screen and the title below it said the
+   same thing again. Held like a book on a shelf, it leaves room for the copy. */
+@media (max-width: 640px) {
+  main #books .book-cover-plate {
+    max-width: min(210px, 60vw) !important;
+    padding: 16px 14px !important;
+    transform: rotate(-2deg);
+  }
+  main #books .book-cover-plate h3 {
+    font-size: 25px !important;
+  }
+  main #books .book-cover-plate p {
+    font-size: 11px !important;
+  }
+  main #books .book-left-col {
+    padding-block: 6px 4px;
+  }
+  main #books .book-cover-plate span {
+    white-space: nowrap;
+  }
+  main #books .book-cover-plate [itemprop="author"] {
+    font-size: 12px !important;
+    letter-spacing: 0.02em !important;
+  }
+  main #books .book-cover-plate > div:last-child > span {
+    font-size: 9px !important;
+    letter-spacing: -0.05em;
+  }
+}

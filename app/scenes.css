@@ -57,6 +57,47 @@ main #products .product-panel > .product-card {
     min-height: 0 !important;
   }
 }
+/* Shorter laptop screens (1280 x 720, 1024 x 768): a tighter card, so the
+   deck still pins and slides instead of stacking. */
+@media (min-width: 820px) and (max-height: 820px) {
+  main #products .product-card {
+    padding: 22px clamp(22px, 2.4vw, 36px) !important;
+  }
+  main #products .product-card > div:first-child {
+    padding-bottom: 12px !important;
+    margin-bottom: 16px !important;
+  }
+  main #products .product-card h3 {
+    font-size: clamp(2.3rem, 3.4vw, 3rem) !important;
+    margin-bottom: 10px !important;
+  }
+  main #products .product-left-col p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    margin-bottom: 14px !important;
+  }
+  main #products .product-left-col ul,
+  main #products .product-left-col > div:first-child > div:last-child {
+    gap: 6px !important;
+    margin-bottom: 14px !important;
+  }
+  main #products .product-left-col li,
+  main #products .product-left-col > div:first-child > div:last-child > div {
+    font-size: 14.5px !important;
+    line-height: 1.4 !important;
+  }
+  main #products .product-left-col > div:last-child > div:first-child {
+    margin-bottom: 12px !important;
+  }
+  main #products .product-left-col > div:last-child > div:first-child > span {
+    padding: 3px 10px !important;
+    font-size: 12px !important;
+  }
+}
 @media (max-width: 819px) {
   /* Room is tight on a phone: the stack chips live on the product's own site. */
   main #products .product-left-col > div:last-child > div:first-child {

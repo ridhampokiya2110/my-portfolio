@@ -171,7 +171,7 @@ export default function MemojiGuide() {
         {(open || teaser) && (
           <motion.div
             key={open ? `tip-${tip.id}` : "teaser"}
-            className={styles.bubble}
+            className={`${styles.bubble} ${open ? "" : styles.hello}`}
             role={open ? "dialog" : "status"}
             aria-label={open ? "Ridham, your guide" : undefined}
             initial={reduce ? false : { opacity: 0, y: 14, scale: 0.94 }}

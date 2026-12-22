@@ -176,3 +176,21 @@
   color: #5FD3A6;
   border-color: rgb(95 211 166 / 0.35);
 }
+
+/* On phones the hello sits beside him as a small note, not above him, so it
+   covers only a thin strip of the page for its few seconds. */
+@media (max-width: 819px) {
+  .hello {
+    position: absolute;
+    left: 64px;
+    bottom: 6px;
+    width: max-content;
+    max-width: min(200px, calc(100vw - 96px));
+    padding: 8px 12px;
+    border-radius: 16px 16px 16px 4px;
+  }
+  .hello .text {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+}

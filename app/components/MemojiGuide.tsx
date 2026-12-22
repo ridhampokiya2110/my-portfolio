@@ -42,27 +42,10 @@ export default function MemojiGuide() {
   const rootRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
 
-  // Appear shortly after load, and greet once per visit.
+  // Appear shortly after load.
   useEffect(() => {
     const show = window.setTimeout(() => setReady(true), 1400);
-    let hello: number | undefined;
-    let bye: number | undefined;
-    try {
-      if (!sessionStorage.getItem("memoji-guide-hello")) {
-        hello = window.setTimeout(() => {
-          setTeaser(true);
-          sessionStorage.setItem("memoji-guide-hello", "1");
-        }, 3000);
-        bye = window.setTimeout(() => setTeaser(false), 10000);
-      }
-    } catch {
-      /* storage blocked: skip the greeting */
-    }
-    return () => {
-      window.clearTimeout(show);
-      if (hello) window.clearTimeout(hello);
-      if (bye) window.clearTimeout(bye);
-    };
+    return () => window.clearTimeout(show);
   }, []);
 
   // Which section is being read, and is his own Memoji already on screen.
@@ -85,6 +68,11 @@ export default function MemojiGuide() {
         const r = el.getBoundingClientRect();
         if (r.bottom > 0 && r.top < window.innerHeight && r.width > 0) seen = true;
       });
+      // On a phone the hero fills the screen with his photo and intro, so
+      // the guide waits until the reader moves past it.
+      const hero = document.getElementById("hero");
+      const phone = window.matchMedia?.("(max-width: 819px)")?.matches;
+      if (phone && hero && hero.getBoundingClientRect().bottom > window.innerHeight * 0.5) seen = true;
       setAway(seen);
     };
     const onScroll = () => {
@@ -151,6 +139,25 @@ export default function MemojiGuide() {
     },
     [reduce]
   );
+
+  // Greet once per visit, a moment after he first comes into view.
+  const showing = ready && !away && !tucked;
+  useEffect(() => {
+    if (!showing) return;
+    let hello = 0;
+    try {
+      if (sessionStorage.getItem("memoji-guide-hello")) return;
+      hello = window.setTimeout(() => {
+        setTeaser(true);
+        sessionStorage.setItem("memoji-guide-hello", "1");
+        // Once shown, the bubble keeps its own seven seconds.
+        window.setTimeout(() => setTeaser(false), 7000);
+      }, 1600);
+    } catch {
+      /* storage blocked: skip the greeting */
+    }
+    return () => window.clearTimeout(hello);
+  }, [showing]);
 
   if (!ready) return null;
 

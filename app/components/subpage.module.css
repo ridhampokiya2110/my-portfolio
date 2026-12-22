@@ -24,3 +24,25 @@
   .intro { grid-template-columns: 1.45fr 1fr; align-items: start; }
   .photos { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* ── Shared parts of the content pages ── */
+.crumbs { padding-top: 22px; }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-muted); }
+.crumbs li + li::before { content: "/"; margin: 0 10px; color: var(--border-strong); }
+.crumbs a { color: var(--ink-muted) !important; text-decoration: none !important; }
+.crumbs a:hover { color: var(--accent) !important; }
+.crumbs [aria-current] { color: var(--ink); }
+.lead { font-size: 21px !important; line-height: 1.55 !important; color: var(--ink) !important; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0 !important; list-style: none !important; }
+.tags li { padding: 4px 12px; border-radius: 999px; background: var(--accent-soft, rgba(0,0,0,0.05)); color: var(--accent); font-size: 14px !important; font-weight: 600; line-height: 1.5 !important; }
+.cards { display: grid; gap: 14px; margin: 0; padding: 0 !important; list-style: none !important; }
+@media (min-width: 760px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cards li { padding: 18px 20px; border: 1px solid var(--border-hairline); border-radius: 14px; background: var(--canvas-surface); max-width: none !important; }
+.cards li > a { font-family: var(--font-serif); font-size: 23px; line-height: 1.2; text-decoration: none !important; color: var(--ink) !important; }
+.cards li > a:hover { color: var(--accent) !important; }
+.cards li p { margin: 6px 0 0 !important; font-size: 16px !important; line-height: 1.55 !important; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px; margin: 0 0 24px; }
+.facts dt { font-size: 15px; color: var(--ink-muted); }
+.facts dd { margin: 0; font-size: 17px; color: var(--ink); }
+.cta { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--accent); color: var(--canvas) !important; text-decoration: none !important; font-weight: 600; margin: 4px 12px 12px 0; }
+.cta:hover { background: var(--accent-hover, var(--accent)); }

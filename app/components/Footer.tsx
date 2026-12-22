@@ -16,6 +16,16 @@ const FOOTER_LINKS = [
 const PAGE_LINKS = [
   { label: "About Ridham Pokiya", href: "/about" },
   { label: "AWS & DevOps Services", href: "/services" },
+  { label: "Projects", href: "/projects" },
+  { label: "Products", href: "/products" },
+  { label: "Case Studies", href: "/case-studies" },
+  { label: "How Projects Run", href: "/approach" },
+  { label: "Experience", href: "/experience" },
+  { label: "Skills", href: "/skills" },
+  { label: "Certificates", href: "/certificates" },
+  { label: "Writing", href: "/writing" },
+  { label: "Millionaire's Mindset", href: "/books/millionaires-mindset" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Footer() {

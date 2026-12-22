@@ -7,7 +7,10 @@ const LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Projects", href: "/projects" },
+  { label: "Certificates", href: "/certificates" },
+  { label: "Writing", href: "/writing" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function SubpageShell({

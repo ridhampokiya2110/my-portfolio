@@ -1,43 +1,8 @@
 "use client";
 
+import { BOOK } from "../lib/content";
 import { useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-
-interface BookData {
-  id: string;
-  number: string;
-  title: string;
-  subtitle: string;
-  quote: string;
-  highlights: string[];
-  tags: string[];
-  amazonUs: string;
-  amazonIn: string;
-  publisher: string;
-  year: string;
-  pages: string;
-  category: string;
-}
-
-const BOOK: BookData = {
-  id: "millionaires-mindset",
-  number: "01",
-  title: "Millionaire's Mindset",
-  subtitle: "Transforming Dreams into Reality",
-  quote: "Your mindset is either your greatest asset or your greatest liability.",
-  highlights: [
-    "**Core psychological frameworks** separating high-achievers from average operators.",
-    "**Decision-making under extreme pressure**, financial intelligence, and strategic risk management.",
-    "**Discipline & mental models** engineered to turn ambitious visions into extraordinary tangible reality.",
-  ],
-  tags: ["Mindset", "Wealth", "Entrepreneurship", "Self-Mastery", "Success"],
-  amazonUs: "https://www.amazon.com/dp/B0DXZZJYHM",
-  amazonIn: "https://www.amazon.in/Millionaires-Mindset-Transforming-Dreams-Reality-ebook/dp/B0DY96N314",
-  publisher: "Kindle Direct Publishing",
-  year: "2025",
-  pages: "Kindle Edition Worldwide",
-  category: "Business & Personal Development",
-};
 
 const renderFormattedText = (str: string, strongColor: string) => {
   const parts = str.split(/(\*\*.*?\*\*)/g);

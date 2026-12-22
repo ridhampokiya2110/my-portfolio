@@ -1,66 +1,8 @@
 "use client";
 
+import { SERVICES } from "../lib/content";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-
-interface ServiceItem {
-  number: string;
-  title: string;
-  outcome: string;
-  description: string;
-  tags: string[];
-}
-
-const SERVICES: ServiceItem[] = [
-  {
-    number: "01",
-    title: "Cloud & DevOps",
-    outcome: "Infrastructure that stays up and costs less.",
-    description:
-      "Architecting zero-downtime AWS topologies, containerised Kubernetes workloads, and declarative Terraform IaC. Slashing cloud waste while guaranteeing sub-minute auto-recovery.",
-    tags: ["AWS", "CI/CD", "IaC", "Monitoring"],
-  },
-  {
-    number: "02",
-    title: "Custom Software",
-    outcome: "Web and mobile products built around your process.",
-    description:
-      "Engineering resilient web and API backbones custom-crafted for business operations that off-the-shelf software fails to handle. Clean contracts and long-term maintainability.",
-    tags: ["Web Apps", "APIs", "Mobile"],
-  },
-  {
-    number: "03",
-    title: "SaaS Development",
-    outcome: "From validated idea to multi-tenant product.",
-    description:
-      "Translating architectural models into full-scale multi-tenant applications. Complete with organisation tenant-isolation, automated Stripe billing, and high-concurrency event queues.",
-    tags: ["Auth", "Billing", "Multi-Tenancy"],
-  },
-  {
-    number: "04",
-    title: "Automation & AI",
-    outcome: "Remove repetitive work. Add AI only where it pays.",
-    description:
-      "Eliminating manual data wrangling with event-driven pipelines and pragmatic LLM integrations. We implement AI strictly where measurable ROI and speed advantages exist.",
-    tags: ["Workflows", "Integrations", "AI"],
-  },
-  {
-    number: "05",
-    title: "Maintenance & Support",
-    outcome: "Someone accountable after launch.",
-    description:
-      "Direct founder accountability following production release. Proactive 24/7 uptime monitoring, zero-downtime patch upgrades, database backups, and contracted SLA turnarounds.",
-    tags: ["Monitoring", "Updates", "SLAs"],
-  },
-  {
-    number: "06",
-    title: "Consulting",
-    outcome: "Architecture, cost and security reviews.",
-    description:
-      "Independent architectural audits, cloud spend teardowns, and security posture reviews for founders and CTOs preparing for high-scale growth or investor due diligence.",
-    tags: ["Audits", "Roadmaps", "Second Opinions"],
-  },
-];
 
 export default function Services() {
   const shouldReduceMotion = useReducedMotion();

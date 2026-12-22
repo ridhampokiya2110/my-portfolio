@@ -1,23 +1,9 @@
 "use client";
 
+import { PRODUCTS, type ProductItem } from "../lib/content";
 import { motion, useReducedMotion } from "framer-motion";
 import ArchitectureDiagram from "./ArchitectureDiagram";
 import PinnedTrack from "./PinnedTrack";
-
-interface ProductItem {
-  id: string;
-  number: string;
-  category: string;
-  title: string;
-  problem: string;
-  bullets: string[];
-  stack: string[];
-  statusMetric: string;
-  visitUrl: string;
-  storyUrl: string;
-  theme: "off-white" | "ink";
-  diagramType: "heeratrack" | "validexio";
-}
 
 const renderFormattedText = (str: string, strongColor: string) => {
   const parts = str.split(/(\*\*.*?\*\*)/g);
@@ -32,47 +18,6 @@ const renderFormattedText = (str: string, strongColor: string) => {
     return part;
   });
 };
-
-const PRODUCTS: ProductItem[] = [
-  {
-    id: "heeratrack",
-    number: "01",
-    category: "Diamond ERP / Multi-Tenant SaaS",
-    title: "Heeratrack",
-    problem:
-      "Eliminates spreadsheet chaos, manual calculations, and untracked parcel loss across diamond cutting, valuation, and wholesale export operations.",
-    bullets: [
-      "**Live parcel tracking** from rough intake to polished international export",
-      "**Sub-5ms multi-tenant ledger** calculating lot margins & brokerage instantly",
-      "**Automated barcodes & digital vault** preventing inventory loss and audit leaks",
-    ],
-    stack: ["Next.js 16", "AWS ECS", "PostgreSQL", "Docker", "Redis"],
-    statusMetric: "Live • Production ERP",
-    visitUrl: "https://heeratrack.com",
-    storyUrl: "#contact",
-    theme: "off-white",
-    diagramType: "heeratrack",
-  },
-  {
-    id: "validexio",
-    number: "02",
-    category: "Startup Intelligence / Validation Engine",
-    title: "Validexio",
-    problem:
-      "Stops founders and operators from spending months building unvalidated software without objective market demand signals.",
-    bullets: [
-      "**Competitor density mapping** & instant market saturation scoring",
-      "**Vector AI similarity search** across tech startups & venture outcomes",
-      "**Fast 60-second intelligence reports** replacing manual market research",
-    ],
-    stack: ["TypeScript", "FastAPI", "AWS Lambda", "Vector Search", "DynamoDB"],
-    statusMetric: "Live • Founder Intelligence",
-    visitUrl: "https://validexio.com",
-    storyUrl: "#contact",
-    theme: "off-white",
-    diagramType: "validexio",
-  },
-];
 
 function ProductCard({ product }: { product: ProductItem }) {
   const isInk = product.theme === "ink";

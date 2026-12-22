@@ -1,77 +1,9 @@
 "use client";
 
+import { STEPS } from "../lib/content";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import { FACETS, facetFill, stonePoints } from "../lib/brilliant";
-
-interface StepItem {
-  number: string;
-  title: string;
-  phaseTag: string;
-  description: string;
-  youGet: string;
-  deliverables: string[];
-  checkpoint: string;
-}
-
-const STEPS: StepItem[] = [
-  {
-    number: "01",
-    title: "Discover",
-    phaseTag: "Scope Alignment & Risk Mitigation",
-    description:
-      "We define the problem, users, constraints and success metrics before any code. I challenge scope that doesn't earn its cost.",
-    youGet: "scope document, risk list, fixed estimate.",
-    deliverables: [
-      "Scope Definition Document",
-      "Risk Mitigation Matrix",
-      "Fixed-Estimate Investment Plan",
-    ],
-    checkpoint: "Alignment signoff & fixed-cost contract before repository initialization.",
-  },
-  {
-    number: "02",
-    title: "Design",
-    phaseTag: "Infrastructure Blueprint & Data Flow",
-    description:
-      "Architecture, data model and interface decisions are made early and written down. Managed services are chosen over custom builds wherever sensible.",
-    youGet: "architecture diagram, wireframes, cost forecast.",
-    deliverables: [
-      "AWS Architecture Topology",
-      "Interface Wireframes & Schemas",
-      "Operational Cloud Cost Forecast",
-    ],
-    checkpoint: "AWS infrastructure review & sub-50ms data flow verified before implementation.",
-  },
-  {
-    number: "03",
-    title: "Build",
-    phaseTag: "Iterative Sprints & CI/CD Gates",
-    description:
-      "Short cycles with a working demo at every checkpoint. Automated tests and CI/CD from the first week.",
-    youGet: "weekly demos, staging environment, clean repository.",
-    deliverables: [
-      "Weekly Working Demos",
-      "Ephemeral Staging Previews",
-      "Immutable CI/CD & Automated Tests",
-    ],
-    checkpoint: "Continuous automated test gates with working demo at every merge checkpoint.",
-  },
-  {
-    number: "04",
-    title: "Support",
-    phaseTag: "Production Cutover & Founder SLA",
-    description:
-      "Launch is monitored, documented and handed over properly. Ongoing support is optional and priced clearly.",
-    youGet: "runbook, monitoring, support plan.",
-    deliverables: [
-      "Zero-Downtime Runbook",
-      "24/7 Health & Uptime Monitoring",
-      "Direct Founder SLA Support Plan",
-    ],
-    checkpoint: "Documented handover, disaster recovery verified, and direct SLA active.",
-  },
-];
 
 /** Where the stone is in its cutting, 0 (rough) to 1 (finished), drawn as SVG. */
 function Stone({ progress, hue }: { progress: number; hue: number }) {

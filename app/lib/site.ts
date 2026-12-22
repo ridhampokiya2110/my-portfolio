@@ -11,7 +11,7 @@ export const DESCRIPTION =
   "Ridham Pokiya is an AWS cloud and DevOps engineer in Surat, India, and founder of Tesconix Technologies, Heeratrack (diamond ERP) and Validexio.";
 
 /** Update when page content meaningfully changes; feeds sitemap <lastmod>. */
-export const LAST_MODIFIED = new Date("2026-12-14");
+export const LAST_MODIFIED = new Date("2026-12-22");
 
 export interface SitePhoto {
   src: string;

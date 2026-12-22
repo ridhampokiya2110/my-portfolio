@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SubpageShell from "../components/SubpageShell";
+import { Crumbs, LinkList } from "../components/PageParts";
+import { SERVICE_PAGES } from "../lib/pages";
 import styles from "../components/subpage.module.css";
 import { PERSON_ID, SITE_URL, jsonLd } from "../lib/site";
 
@@ -68,6 +70,7 @@ export default function ServicesPage() {
   return (
     <SubpageShell current="/services">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
+      <Crumbs trail={[{ name: "Services", path: "/services" }]} />
 
       <div className={styles.intro}>
         <div>
@@ -93,6 +96,16 @@ export default function ServicesPage() {
             <p>{s.text}</p>
           </div>
         ))}
+      </section>
+
+      <section className={styles.section}>
+        <h2>Each service in detail</h2>
+        <LinkList
+          items={SERVICE_PAGES.map((s) => ({ href: `/services/${s.slug}`, title: s.title, text: s.outcome }))}
+        />
+        <p>
+          Every project follows the same four stages: <Link href="/approach">how projects run</Link>.
+        </p>
       </section>
 
       <section className={styles.section}>

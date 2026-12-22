@@ -7,12 +7,25 @@ import { PHOTOS, SITE_URL } from "../../app/lib/site";
 describe("Sitemap", () => {
   const entries = sitemap();
 
-  it("lists the real pages", () => {
-    expect(entries.map((e) => e.url)).toEqual([
-      SITE_URL,
-      `${SITE_URL}/about`,
-      `${SITE_URL}/services`,
-    ]);
+  it("lists the real pages, home first, each once", () => {
+    const urls = entries.map((e) => e.url);
+    expect(urls[0]).toBe(SITE_URL);
+    expect(new Set(urls).size).toBe(urls.length);
+    expect(urls.length).toBeGreaterThanOrEqual(30);
+    expect(urls.length).toBeLessThanOrEqual(35);
+    ["/about", "/services", "/projects", "/certificates", "/contact", "/products/heeratrack"].forEach((p) =>
+      expect(urls).toContain(`${SITE_URL}${p}`)
+    );
+  });
+
+  it("only lists pages that exist in the app folder", () => {
+    entries.slice(1).forEach((e) => {
+      const parts = e.url.slice(SITE_URL.length).split("/").filter(Boolean);
+      const fixed = join(process.cwd(), "app", ...parts, "page.tsx");
+      const dynamic = join(process.cwd(), "app", ...parts.slice(0, -1));
+      const hasDynamic = existsSync(dynamic) && require("fs").readdirSync(dynamic).some((d: string) => d.startsWith("["));
+      expect(existsSync(fixed) || hasDynamic).toBe(true);
+    });
   });
 
   it("has no #fragment or other-domain URLs", () => {

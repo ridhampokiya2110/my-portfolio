@@ -493,6 +493,58 @@ main #approach .cut-gate strong {
   }
 }
 
+/* Narrow phones (360px): the four steps share the width evenly. */
+@media (max-width: 380px) {
+  main #approach .cut-steps {
+    gap: 4px;
+  }
+  main #approach .cut-steps li {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  main #approach .cut-steps button {
+    width: 100%;
+    justify-content: center;
+    gap: 5px;
+    padding: 0 4px;
+    font-size: 12.5px;
+  }
+  main #approach .cut-steps i {
+    transform: scale(0.8);
+  }
+}
+/* Short phones: a smaller stone and tighter card, so it clears the bottom bar. */
+@media (max-width: 899px) and (max-height: 780px) {
+  main #approach .is-pinned .cut-stage {
+    padding-block: 52px calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+  main #approach .cut-stone {
+    width: min(26vw, 96px);
+  }
+  main #approach .cut-copy {
+    gap: 10px;
+  }
+  main #approach .cut-title {
+    font-size: 30px;
+  }
+  main #approach .cut-desc {
+    font-size: 14.5px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  main #approach .cut-gets {
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  main #approach .cut-gets li {
+    padding-block: 4px;
+  }
+  main #approach .cut-gate {
+    font-size: 13.5px;
+    padding-top: 8px;
+  }
+}
+
 /* ── Experience: a line that draws itself ── */
 main #experience .exp-thread {
   position: relative;

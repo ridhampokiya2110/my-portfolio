@@ -774,3 +774,30 @@ main #side-projects .lab-bench[data-pinned="false"] [data-panel] {
     gap: 18px;
   }
 }
+
+/* ── Writing: the "read more" links on phones ── */
+/* Wrapped onto their own lines, the slashes between them dangle, so the links
+   become three even buttons instead. */
+@media (max-width: 819px) {
+  main #blog .blog-explore {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: 8px !important;
+    width: 100%;
+  }
+  main #blog .blog-explore > span {
+    display: none;
+  }
+  main #blog .blog-explore > a {
+    justify-content: space-between;
+    padding: 0 16px !important;
+    min-height: 48px;
+    border: 1px solid var(--border-hairline);
+    border-radius: 12px;
+    background: color-mix(in oklch, var(--canvas-surface) 70%, transparent);
+    letter-spacing: 0.1em !important;
+  }
+  main #blog .blog-explore > a:active {
+    border-color: var(--accent);
+  }
+}

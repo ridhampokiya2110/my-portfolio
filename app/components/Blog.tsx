@@ -396,6 +396,7 @@ export default function Blog() {
           </span>
 
           <div
+            className="blog-explore"
             style={{
               display: "flex",
               alignItems: "center",

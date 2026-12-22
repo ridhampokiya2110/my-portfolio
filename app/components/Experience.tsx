@@ -1,10 +1,40 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion, useScroll } from "framer-motion";
 import { experience } from "../lib/data";
 
 export default function Experience() {
   const shouldReduceMotion = useReducedMotion();
+  const threadRef = useRef<HTMLDivElement>(null);
+  const [lit, setLit] = useState<boolean[]>(() => experience.map(() => false));
+
+  // The line fills as you read down; each stone lights when the line reaches it.
+  const { scrollYProgress } = useScroll({ target: threadRef, offset: ["start 62%", "end 62%"] });
+
+  useEffect(() => {
+    const thread = threadRef.current;
+    if (!thread || typeof IntersectionObserver === "undefined") {
+      setLit(experience.map(() => true));
+      return;
+    }
+    const cards = Array.from(thread.querySelectorAll<HTMLElement>(".experience-card"));
+    const io = new IntersectionObserver(
+      (entries) => {
+        setLit((prev) => {
+          const next = [...prev];
+          entries.forEach((e) => {
+            const i = cards.indexOf(e.target as HTMLElement);
+            if (i >= 0 && (e.isIntersecting || e.boundingClientRect.top < 0)) next[i] = true;
+          });
+          return next;
+        });
+      },
+      { rootMargin: "0px 0px -38% 0px" }
+    );
+    cards.forEach((c) => io.observe(c));
+    return () => io.disconnect();
+  }, []);
 
   const maskTransition = {
     duration: shouldReduceMotion ? 0 : 0.8,
@@ -103,8 +133,11 @@ export default function Experience() {
           </div>
         </div>
 
-        {/* Chronological Track Layout */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+        {/* Career thread: the line draws itself as you scroll */}
+        <div ref={threadRef} className="exp-thread" style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
+          <div className="exp-line" aria-hidden="true">
+            <motion.span style={{ scaleY: shouldReduceMotion ? 1 : scrollYProgress }} />
+          </div>
           {experience.map((exp, i) => (
             <motion.div
               key={exp.role + exp.org}
@@ -124,7 +157,7 @@ export default function Experience() {
                 transition: "border-color 0.3s ease, background 0.3s ease",
                 position: "relative",
               }}
-              className="glass experience-card"
+              className={`glass experience-card ${lit[i] || shouldReduceMotion ? "is-lit" : ""}`}
             >
               {/* Timeline Indicator Dot */}
               <div

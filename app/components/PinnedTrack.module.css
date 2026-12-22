@@ -1,0 +1,117 @@
+/* Break out of the section's centred column so the row runs edge to edge. */
+.outer {
+  position: relative;
+  margin-inline: calc(50% - 50vw);
+  width: 100vw;
+}
+
+.stage {
+  position: relative;
+}
+.pinned .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 72px 56px;
+}
+@media (max-width: 819px) {
+  .pinned .stage {
+    padding-block: 64px calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* The row starts in line with the section's content column. */
+.track {
+  --inset: max(clamp(20px, 4vw, 56px), calc((100vw - 1360px) / 2 + 56px));
+  display: flex;
+  gap: clamp(16px, 2.4vw, 32px);
+  width: max-content;
+  padding-inline: var(--inset);
+  will-change: transform;
+}
+.track > * {
+  flex: none;
+}
+
+/* Reduced motion or nothing to scroll: a plain stack. */
+.flat .track {
+  flex-direction: column;
+  width: auto;
+}
+
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: clamp(16px, 3vh, 28px);
+  padding-inline: max(clamp(20px, 4vw, 56px), calc((100vw - 1360px) / 2 + 56px));
+}
+.line {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: var(--border-hairline);
+  overflow: hidden;
+}
+.line span {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    oklch(0.72 0.15 calc(var(--hue, 264) + 50)),
+    oklch(0.78 0.12 calc(var(--hue, 264) + 110))
+  );
+}
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px 18px;
+}
+/* On phones the guide sits bottom-left, so the names go above the line. */
+@media (max-width: 819px) {
+  .meter {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 6px;
+  }
+}
+.steps button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 14px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  border: 0;
+  background: none;
+  transition: color 0.25s ease;
+}
+.steps button i {
+  width: 8px;
+  height: 8px;
+  rotate: 45deg;
+  border: 1.5px solid currentColor;
+  transition: background 0.25s ease, scale 0.25s ease;
+}
+.steps .on {
+  color: var(--ink);
+}
+.steps .on i {
+  background: var(--accent);
+  border-color: var(--accent);
+  scale: 1.25;
+}
+.steps button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

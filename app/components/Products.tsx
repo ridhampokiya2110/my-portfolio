@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import ArchitectureDiagram from "./ArchitectureDiagram";
+import PinnedTrack from "./PinnedTrack";
 
 interface ProductItem {
   id: string;
@@ -74,46 +74,7 @@ const PRODUCTS: ProductItem[] = [
   },
 ];
 
-function ProductCard({
-  product,
-  index,
-  total,
-}: {
-  product: ProductItem;
-  index: number;
-  total: number;
-}) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
-  const isLast = index === total - 1;
-
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ["start start", "end start"],
-  });
-
-  const scale = useTransform(
-    scrollYProgress,
-    [0, 1],
-    shouldReduceMotion || isLast ? [1, 1] : [1, 0.94]
-  );
-  const opacity = useTransform(
-    scrollYProgress,
-    [0, 1],
-    shouldReduceMotion || isLast ? [1, 1] : [1, 0.6]
-  );
-  const translateY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    shouldReduceMotion || isLast ? ["0px", "0px"] : ["0px", "-16px"]
-  );
-
-  const visualParallax = useTransform(
-    scrollYProgress,
-    [0, 1],
-    shouldReduceMotion ? ["0%", "0%"] : ["-4%", "4%"]
-  );
-
+function ProductCard({ product }: { product: ProductItem }) {
   const isInk = product.theme === "ink";
   const bg = isInk ? "var(--inverted-canvas, #07090E)" : product.id === "validexio" ? "var(--validexio-bg, #0F172A)" : "var(--canvas-surface, #F1F5F9)";
   const textColor = isInk ? "var(--inverted-ink, #F8FAFC)" : product.id === "validexio" ? "var(--validexio-ink, #F8FAFC)" : "var(--ink, #0B0F19)";
@@ -122,28 +83,14 @@ function ProductCard({
   const borderColor = isInk ? "var(--border-strong, #334155)" : "var(--border-hairline, #CBD5E1)";
 
   return (
-    <div
-      ref={cardRef}
-      className="sticky-card-wrapper"
-      style={{
-        position: "sticky",
-        top: `calc(8vh + ${index * 16}px)`,
-        zIndex: index + 1,
-        marginBottom: isLast ? "0" : "clamp(32px, 6vh, 64px)",
-      }}
-    >
-      <motion.div
+    <div className="product-panel" data-panel>
+      <div
         style={{
-          scale,
-          opacity,
-          y: translateY,
-          transformOrigin: "top center",
           background: bg,
           color: textColor,
           border: `1px solid ${borderColor}`,
           borderRadius: "4px",
           padding: "clamp(24px, 4.5vw, 56px)",
-          minHeight: "clamp(580px, 80vh, 760px)",
           boxShadow: isInk
             ? "0 25px 60px rgba(0, 0, 0, 0.55)"
             : "0 20px 45px rgba(15, 15, 14, 0.06)",
@@ -429,9 +376,8 @@ function ProductCard({
               }}
               className="visual-frame"
             >
-              <motion.div
+              <div
                 style={{
-                  y: visualParallax,
                   width: "100%",
                   height: "100%",
                   display: "flex",
@@ -444,7 +390,7 @@ function ProductCard({
                   type={product.diagramType}
                   theme={product.theme}
                 />
-              </motion.div>
+              </div>
 
               {/* Edge Hairline Highlight */}
               <div
@@ -477,7 +423,7 @@ function ProductCard({
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -593,17 +539,12 @@ export default function Products() {
           </div>
         </div>
 
-        {/* Sticky Stacked Product Panels */}
-        <div className="product-deck" style={{ position: "relative", width: "100%" }}>
-          {PRODUCTS.map((product, idx) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              index={idx}
-              total={PRODUCTS.length}
-            />
+        {/* Products pin and slide across as the page scrolls */}
+        <PinnedTrack label="Products" steps={PRODUCTS.map((p) => p.title)} className="product-deck">
+          {PRODUCTS.map((product) => (
+            <ProductCard key={product.id} product={product} />
           ))}
-        </div>
+        </PinnedTrack>
       </div>
 
       <style jsx>{`
@@ -648,18 +589,6 @@ export default function Products() {
             padding: 12px !important;
           }
         }
-        @media (max-width: 768px) {
-          .sticky-card-wrapper {
-            position: relative !important;
-            top: auto !important;
-            min-height: auto !important;
-            margin-bottom: 24px !important;
-          }
-          .product-card {
-            min-height: auto !important;
-          }
-        }
-
         .product-visit-btn:hover {
           opacity: 0.88;
           transform: translateY(-1px);

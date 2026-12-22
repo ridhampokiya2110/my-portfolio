@@ -186,128 +186,23 @@
     border-radius: 12px;
   }
 
-  /* ── Sideways shelves: products, steps, lab ── */
-  main #products .product-deck,
-  main #approach .approach-right-column,
-  main #side-projects .lab-shelf {
-    overflow-x: auto !important;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    /* Bleed to the screen edges so the next card is always seen waiting. */
-    width: auto !important;
-    margin-inline: -20px;
-    padding: 6px 20px 14px;
-    scroll-padding-inline: 20px;
-    perspective: 900px;
-  }
-  main #products .product-deck::-webkit-scrollbar,
-  main #approach .approach-right-column::-webkit-scrollbar,
-  main #side-projects .lab-shelf::-webkit-scrollbar {
-    display: none;
-  }
-
-  main #products .product-deck {
-    display: flex;
-    gap: 14px;
-  }
-  main #products .sticky-card-wrapper {
-    position: relative !important;
-    top: auto !important;
-    flex: 0 0 86%;
-    margin: 0 !important;
-    scroll-snap-align: center;
-  }
+  /* Products, the approach stages and the lab now pin and scroll as scenes
+     (PinnedTrack, Approach): no sideways swiping needed. */
   main #products .product-card {
-    height: 100%;
     min-height: 0 !important;
     padding: 20px !important;
-    border-radius: 14px !important;
-    box-shadow: none !important;
     opacity: 1 !important;
     transform: none !important;
   }
   main #products .product-card h3 {
-    font-size: 42px !important;
-    margin-bottom: 12px !important;
+    font-size: 40px !important;
+    margin-bottom: 10px !important;
   }
   main #products .product-left-col {
     margin-bottom: 0 !important;
   }
   main #products .product-right-col {
     display: none !important;
-  }
-
-  main #approach .approach-left-column {
-    display: none !important;
-  }
-  main #approach .approach-right-column {
-    flex-direction: row !important;
-    gap: 14px !important;
-  }
-  main #approach .approach-step-card {
-    flex: 0 0 84%;
-    scroll-snap-align: center;
-    padding: 20px !important;
-    border-radius: 14px !important;
-    box-shadow: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  main #approach .approach-step-card > div:first-child {
-    padding: 0 !important;
-    margin-bottom: 4px !important;
-    border: 0 !important;
-  }
-  main #approach .approach-step-card > div:first-child > div:last-child,
-  main #approach .approach-step-card > div:first-child span + div > span:first-child {
-    display: none !important;
-  }
-  main #approach .approach-step-card h3 {
-    font-size: 38px !important;
-    margin-bottom: 10px !important;
-  }
-  main #approach .approach-step-card > p {
-    font-size: 16px !important;
-    line-height: 1.55 !important;
-    margin-bottom: 18px !important;
-  }
-  main #approach .approach-step-card > div:nth-last-child(2) {
-    margin-bottom: 14px !important;
-  }
-  main #approach .approach-step-card > div:nth-last-child(2) > div:last-child {
-    gap: 4px !important;
-  }
-  main #approach .approach-step-card > div:nth-last-child(2) > div:last-child > div {
-    padding: 3px 0 !important;
-    border: 0 !important;
-    background: none !important;
-  }
-
-  main #side-projects .lab-shelf {
-    display: grid !important;
-    grid-template-columns: none !important;
-    grid-template-rows: auto auto;
-    grid-auto-flow: column;
-    grid-auto-columns: 74%;
-    gap: 14px !important;
-  }
-  main #side-projects .lab-card {
-    scroll-snap-align: center;
-    padding: 18px !important;
-    border-radius: 14px !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  main #side-projects .lab-card p {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-    overflow: hidden;
-    flex: none !important;
-    font-size: 15px !important;
-    margin-bottom: 10px !important;
   }
 
   /* ── About: facts as a ledger ── */
@@ -489,22 +384,5 @@
   }
   main #blog .writing-arrow {
     display: none !important;
-  }
-}
-
-/* Cards tilt like neighbouring facets as they pass the middle of the screen. */
-@supports (animation-timeline: view(inline)) {
-  @media (max-width: 819px) and (prefers-reduced-motion: no-preference) {
-    main #products .sticky-card-wrapper,
-    main #approach .approach-step-card,
-    main #side-projects .lab-card {
-      animation: facet-turn linear both;
-      animation-timeline: view(inline);
-    }
-    @keyframes facet-turn {
-      0% { rotate: y -28deg; }
-      38%, 62% { rotate: y 0deg; }
-      100% { rotate: y 28deg; }
-    }
   }
 }

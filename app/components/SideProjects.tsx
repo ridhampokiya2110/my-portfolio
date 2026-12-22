@@ -1,7 +1,107 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import type { CSSProperties } from "react";
 import { projects } from "../lib/data";
+import PinnedTrack from "./PinnedTrack";
+import styles from "./SideProjects.module.css";
+
+type Project = (typeof projects)[number];
+
+/** Each experiment takes the next colour round the wheel. */
+const hueOf = (i: number) => (205 + i * 37) % 360;
+
+/** The address, as a browser shows it. */
+const hostOf = (link: string) => {
+  try {
+    return new URL(link).host;
+  } catch {
+    return link;
+  }
+};
+
+/** A small, repeatable random sequence, so each piece of art is its own and never changes. */
+function seeded(seed: number) {
+  let t = seed * 2654435761;
+  return () => {
+    t = (t + 0x6d2b79f5) | 0;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** A strip of crystal facets in the experiment's colour. */
+function Lattice({ index, hue }: { index: number; hue: number }) {
+  const rnd = seeded(index + 7);
+  const cols = 9;
+  const rows = 2;
+  const w = 360 / cols;
+  const h = 80 / rows;
+  const tris: { d: string; fill: string }[] = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const x = c * w;
+      const y = r * h;
+      const flip = (c + r + index) % 2 === 0;
+      const halves = flip
+        ? [`M${x} ${y}L${x + w} ${y}L${x} ${y + h}Z`, `M${x + w} ${y}L${x + w} ${y + h}L${x} ${y + h}Z`]
+        : [`M${x} ${y}L${x + w} ${y + h}L${x} ${y + h}Z`, `M${x} ${y}L${x + w} ${y}L${x + w} ${y + h}Z`];
+      for (const d of halves) {
+        const l = (0.52 + rnd() * 0.4).toFixed(3);
+        const ch = (0.06 + rnd() * 0.12).toFixed(3);
+        const hh = Math.round(hue - 28 + rnd() * 56);
+        tris.push({ d, fill: `oklch(${l} ${ch} ${hh})` });
+      }
+    }
+  }
+  return (
+    <svg className={styles.lattice} viewBox="0 0 360 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      {tris.map((t, k) => (
+        <path key={k} d={t.d} fill={t.fill} />
+      ))}
+    </svg>
+  );
+}
+
+function Specimen({ project, index }: { project: Project; index: number }) {
+  const hue = hueOf(index);
+  return (
+    <article className={`${styles.card} lab-specimen`} style={{ "--h": hue } as CSSProperties}>
+      <div className={styles.window}>
+        <Lattice index={index} hue={hue} />
+        <span className={styles.bar}>
+          <i aria-hidden="true" />
+          <span className={styles.host}>{hostOf(project.link)}</span>
+        </span>
+        <span className={styles.no} aria-hidden="true">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+      </div>
+      <div className={styles.body}>
+        <h3 className={styles.title}>
+          <a href={project.link} target="_blank" rel="noopener noreferrer" data-cursor="open">
+            {project.title}
+            <span className="sr-only"> (opens the live site)</span>
+          </a>
+        </h3>
+        <p className={styles.desc}>{project.desc}</p>
+        <ul className={styles.tech} aria-label="Built with">
+          {project.tech.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  );
+}
+
+/** Pairs of experiments: each panel of the bench holds two, one above the other. */
+const pairs = projects.reduce<{ p: Project; i: number }[][]>((acc, p, i) => {
+  if (i % 2 === 0) acc.push([]);
+  acc[acc.length - 1].push({ p, i });
+  return acc;
+}, []);
 
 export default function SideProjects() {
   const shouldReduceMotion = useReducedMotion();
@@ -117,177 +217,25 @@ export default function SideProjects() {
           </div>
         </div>
 
-        {/* Compact 3-Column Grid */}
-        <div
-          className="lab-shelf"
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
-            gap: "clamp(20px, 2.5vw, 32px)",
-          }}
-        >
-          {projects.map((p, i) => (
-            <motion.div
-              key={p.title}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: shouldReduceMotion ? 0 : 0.6,
-                delay: shouldReduceMotion ? 0 : (i % 3) * 0.08,
-                ease: [0.22, 1, 0.36, 1] as const,
-              }}
-              className="glass glass-hover lab-card"
-              style={{
-                position: "relative",
-                display: "flex",
-                flexDirection: "column",
-                border: "1px solid var(--border-hairline, #CBD5E1)",
-                borderRadius: "4px",
-                padding: "clamp(20px, 2.5vw, 28px)",
-                background: "var(--canvas-surface, #F1F5F9)",
-                transition: "border-color 0.3s ease, background 0.3s ease",
-              }}
-            >
-              {/* Card Header: Index & Tech Tags */}
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "10px",
-                  marginBottom: "20px",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--font-mono, monospace)",
-                    fontSize: "14px",
-                    letterSpacing: "0.14em",
-                    textTransform: "uppercase",
-                    color: "var(--ink-muted, #5E5D58)",
-                    lineHeight: 1,
-                    fontWeight: 600,
-                    flexShrink: 0,
-                  }}
-                >
-                  {i + 1 < 10 ? `0${i + 1}` : `${i + 1}`}
-                </span>
-
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "flex-end",
-                    flexWrap: "wrap",
-                    gap: "6px",
-                  }}
-                >
-                  {p.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="chip"
-                      style={{
-                        padding: "3.5px 8.5px",
-                        borderRadius: "100px",
-                        border: "1px solid var(--border-hairline, #DAD6CC)",
-                        fontFamily: "var(--font-mono, monospace)",
-                        fontSize: "11px",
-                        letterSpacing: "0.05em",
-                        textTransform: "uppercase",
-                        color: "var(--ink, #0F0F0E)",
-                        background: "var(--canvas-muted)",
-                        whiteSpace: "nowrap",
-                        lineHeight: 1.2,
-                        flexShrink: 0,
-                      }}
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Title */}
-              <h4
-                style={{
-                  fontFamily: "var(--font-serif, 'Instrument Serif', Georgia, serif)",
-                  fontSize: "clamp(1.4rem, 1.9vw, 1.75rem)",
-                  lineHeight: 1.25,
-                  fontWeight: 400,
-                  letterSpacing: "-0.015em",
-                  color: "var(--ink, #0F0F0E)",
-                  marginBottom: "12px",
-                }}
-              >
-                {p.title}
-              </h4>
-
-              {/* Description */}
-              <p
-                style={{
-                  fontFamily: "var(--font-body, -apple-system, sans-serif)",
-                  fontSize: "16px",
-                  lineHeight: 1.65,
-                  color: "var(--ink-secondary, #383733)",
-                  flex: 1,
-                  marginBottom: "24px",
-                }}
-              >
-                {p.desc}
-              </p>
-
-              {/* Live Link */}
-              <div style={{ marginTop: "auto" }}>
-                <a
-                  href={p.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="open"
-                  className="underline-draw"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "8px",
-                    fontFamily: "var(--font-mono, monospace)",
-                    fontSize: "13.5px",
-                    letterSpacing: "0.14em",
-                    textTransform: "uppercase",
-                    color: "var(--accent, #2438FF)",
-                    textDecoration: "none",
-                    fontWeight: 600,
-                    padding: "6px 0",
-                    minHeight: "44px",
-                    lineHeight: "32px",
-                  }}
-                >
-                  <span>Live Preview</span>
-                  <span style={{ fontSize: "15px" }} aria-hidden="true">
-                    ↗
-                  </span>
-                </a>
-              </div>
-            </motion.div>
+        {/* Two shelves of specimens that slide across as the page scrolls. */}
+        <PinnedTrack label="Lab experiments" className="lab-bench">
+          {pairs.map((pair, n) => (
+            <div key={n} className={styles.pair} data-panel>
+              {pair.map(({ p, i }) => (
+                <Specimen key={p.title} project={p} index={i} />
+              ))}
+            </div>
           ))}
-        </div>
+        </PinnedTrack>
       </div>
 
       <style jsx>{`
-        .lab-card:hover {
-          border-color: var(--accent, #2563EB) !important;
-          background: var(--canvas-muted) !important;
-        }
         @media (min-width: 1024px) {
           .header-left-col {
             grid-column: span 7 !important;
           }
           .header-right-col {
             grid-column: span 5 !important;
-          }
-        }
-        @media (max-width: 640px) {
-          .lab-card {
-            padding: 18px 14px !important;
           }
         }
       `}</style>

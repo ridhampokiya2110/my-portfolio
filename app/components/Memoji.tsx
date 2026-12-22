@@ -111,31 +111,12 @@ export default function Memoji({ crop = false, className, label }: MemojiProps) 
         <path d="M156 176 C150 190 148 206 148 220" stroke="#D6DCD7" strokeWidth="2" fill="none" />
         <path d="M84 128 L116 128 L119 160 C110 170 90 170 81 160 Z" fill={url("neck")} />
 
-        {/* Polo collar, placket and the Tesconix mark */}
-            <path d="M79 153 L100 171 L91 182 L71 161 Z" fill="#FFFFFF" stroke="#D9DFDA" strokeWidth="1.5" strokeLinejoin="round" />
-            <path d="M121 153 L100 171 L109 182 L129 161 Z" fill="#FFFFFF" stroke="#D9DFDA" strokeWidth="1.5" strokeLinejoin="round" />
-            <rect x="96.5" y="171" width="7" height="30" rx="2" fill="#F4F6F3" stroke="#DCE2DD" strokeWidth="1" />
-            <circle cx="100" cy="180" r="1.6" fill="#CBD2CD" />
-            <circle cx="100" cy="192" r="1.6" fill="#CBD2CD" />
-            <g transform="translate(118 184)">
-              {[
-                [0, 2],
-                [3, 0],
-                [3, 4],
-                [6, 2],
-                [6, 6],
-                [9, 4],
-                [0, 6],
-              ].map(([x, y], i) => (
-                <rect key={i} x={x} y={y} width="2.2" height="2.2" rx="0.4" fill={i % 2 ? "#D99A1E" : "#0E7C5A"} />
-              ))}
-              <text x="13" y="7.4" fontSize="7.2" fontWeight="800" fontFamily="system-ui, sans-serif" fill="#0E7C5A" letterSpacing="0.2">
-                TESCONIX
-              </text>
-              <text x="13.5" y="11" fontSize="2.6" fontFamily="system-ui, sans-serif" fill="#5E7A6C" letterSpacing="0.9">
-                TECHNOLOGIES
-              </text>
-            </g>
+        {/* Polo collar and placket */}
+        <path d="M79 153 L100 171 L91 182 L71 161 Z" fill="#FFFFFF" stroke="#D9DFDA" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="M121 153 L100 171 L109 182 L129 161 Z" fill="#FFFFFF" stroke="#D9DFDA" strokeWidth="1.5" strokeLinejoin="round" />
+        <rect x="96.5" y="171" width="7" height="30" rx="2" fill="#F4F6F3" stroke="#DCE2DD" strokeWidth="1" />
+        <circle cx="100" cy="180" r="1.6" fill="#CBD2CD" />
+        <circle cx="100" cy="192" r="1.6" fill="#CBD2CD" />
 
         {/* Ears and the stud */}
         <ellipse cx="57" cy="96" rx="9" ry="13" fill={url("ear")} />

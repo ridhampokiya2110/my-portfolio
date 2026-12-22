@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { expertPhotos } from "../lib/data";
+import PinnedTrack from "./PinnedTrack";
 
 export default function ExecutiveGallery() {
   const [activeIdx, setActiveIdx] = useState<number>(0);
@@ -470,6 +471,30 @@ export default function ExecutiveGallery() {
               />
             ))}
           </div>
+        </div>
+
+        {/* Phones: each portrait whole, words underneath, moving across as you scroll */}
+        <div className="presence-phone">
+          <PinnedTrack label="Portraits" steps={expertPhotos.map((p) => p.number)}>
+            {expertPhotos.map((photo, index) => (
+              <figure key={photo.id} className="presence-plate" data-panel>
+                <button
+                  type="button"
+                  className="presence-photo"
+                  onClick={() => setFullscreenIdx(index)}
+                  aria-label={`Open the full portrait: ${photo.title}`}
+                >
+                  <img src={photo.src} alt={`Ridham Pokiya, ${photo.title}`} loading="lazy" />
+                  <span className="presence-num" aria-hidden="true">{photo.number}</span>
+                </button>
+                <figcaption>
+                  <span className="presence-org">{photo.org}</span>
+                  <span className="presence-title">{photo.title}</span>
+                  <span className="presence-desc">{photo.description}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </PinnedTrack>
         </div>
       </div>
 

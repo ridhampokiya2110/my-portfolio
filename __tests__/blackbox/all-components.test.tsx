@@ -19,7 +19,7 @@
 import fs from "fs";
 import path from "path";
 import React from "react";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import "@testing-library/jest-dom";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -425,8 +425,15 @@ describe("SideProjects — complete system tests", () => {
 
   it("renders side project cards", () => {
     const { container } = render(<SideProjects />);
-    const cards = container.querySelectorAll(".glass-hover");
+    const cards = container.querySelectorAll(".lab-specimen");
     expect(cards.length).toBeGreaterThanOrEqual(6);
+    // Each specimen opens its live site and shows the address it lives at.
+    cards.forEach((card) => {
+      const link = card.querySelector<HTMLAnchorElement>("h3 a")!;
+      expect(link.target).toBe("_blank");
+      expect(link.rel).toContain("noopener");
+      expect(card.textContent).toContain(new URL(link.href).host);
+    });
   });
 });
 
@@ -893,16 +900,16 @@ describe("Certificates", () => {
 });
 
 // ═══════════════════════════════════════════════════════════════════════
-// Memoji and gem buddy
+// Memoji and the guide
 // ═══════════════════════════════════════════════════════════════════════
 import Memoji from "../../app/components/Memoji";
-import GemBuddy from "../../app/components/GemBuddy";
+import MemojiGuide, { TIPS } from "../../app/components/MemojiGuide";
 
 describe("Memoji", () => {
-  it("is the tesconix.com Memoji: polo with the Tesconix mark", () => {
+  it("is the tesconix.com Memoji, without the Tesconix name on the polo", () => {
     const { container } = render(<Memoji label="Memoji of Ridham Pokiya" />);
     expect(screen.getByRole("img", { name: "Memoji of Ridham Pokiya" })).toBeInTheDocument();
-    expect(container.textContent).toContain("TESCONIX");
+    expect(container.textContent).not.toMatch(/tesconix/i);
     expect(container.querySelector("svg")?.getAttribute("viewBox")).toBe("0 0 200 220");
   });
 
@@ -924,16 +931,74 @@ describe("Memoji", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("appears in About and Contact, and the gem buddy is decorative", () => {
+  it("appears in About and Contact, with no gem character beside it", () => {
     const about = render(<About />);
     expect(about.container.querySelector(".about-memoji svg")).not.toBeNull();
     about.unmount();
     const contact = render(<Contact />);
     const cast = contact.container.querySelector(".contact-cast")!;
     expect(cast.getAttribute("aria-hidden")).toBe("true");
-    expect(cast.querySelectorAll("svg")).toHaveLength(2);
+    expect(cast.querySelectorAll("svg")).toHaveLength(1);
     contact.unmount();
-    const { container } = render(<GemBuddy />);
-    expect(container.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
+  });
+});
+
+describe("Memoji guide", () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  it("has a tip for every section of the page", () => {
+    const ids = TIPS.map((t) => t.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    ["hero", "products", "approach", "experience", "skills", "certificates", "side-projects", "contact"].forEach((id) =>
+      expect(ids).toContain(id)
+    );
+    TIPS.forEach((t) => expect(t.text.length).toBeGreaterThan(10));
+  });
+
+  it("opens and closes from the Memoji button, and with Escape", () => {
+    render(<MemojiGuide />);
+    act(() => {
+      jest.advanceTimersByTime(1500);
+    });
+    const button = screen.getAllByRole("button").find((b) => b.hasAttribute("aria-expanded"))!;
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(button);
+    expect(button).toHaveAttribute("aria-expanded", "true");
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(button).toHaveAttribute("aria-expanded", "false");
+  });
+});
+
+describe("Certificates tabs", () => {
+  it("shows one issuer at a time and moves with the arrow keys", () => {
+    render(<Certificates />);
+    const tabs = screen.getAllByRole("tab");
+    expect(tabs).toHaveLength(ISSUERS.length);
+    expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+    expect(screen.getAllByRole("tabpanel")).toHaveLength(1);
+    fireEvent.click(tabs[1]);
+    expect(tabs[1]).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tabpanel")).toHaveAccessibleName(`${ISSUERS[1].name}, ${ISSUERS[1].certificates.length} certificates`);
+    fireEvent.keyDown(tabs[1], { key: "ArrowRight" });
+    expect(tabs[2]).toHaveAttribute("aria-selected", "true");
+    fireEvent.keyDown(tabs[2], { key: "End" });
+    expect(tabs[ISSUERS.length - 1]).toHaveAttribute("aria-selected", "true");
+  });
+});
+
+import PinnedTrack from "../../app/components/PinnedTrack";
+
+describe("PinnedTrack", () => {
+  it("is a labelled group that keeps every panel in the page", () => {
+    render(
+      <PinnedTrack label="Example" steps={["One", "Two"]}>
+        <div data-panel>First</div>
+        <div data-panel>Second</div>
+      </PinnedTrack>
+    );
+    const group = screen.getByRole("group", { name: "Example" });
+    expect(group).toHaveTextContent("First");
+    expect(group).toHaveTextContent("Second");
   });
 });

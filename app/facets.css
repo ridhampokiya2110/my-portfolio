@@ -1,3 +1,10 @@
+/* `hidden` makes body a scroll box, which stops position: sticky (the
+   pinned scenes). `clip` trims sideways overflow without that. */
+html,
+body {
+  overflow-x: clip !important;
+}
+
 /*
  * Facets: the page is lit like a cut stone.
  *
@@ -210,25 +217,7 @@ main #approach .approach-step-card.card-active {
   }
 }
 
-/* On phones these cards sit on sideways shelves: they keep their tilt, and
-   the glint runs as each one is swiped across. */
-@supports (animation-timeline: view(inline)) {
-  @media (max-width: 819px) and (prefers-reduced-motion: no-preference) {
-    main #approach .approach-step-card,
-    main #side-projects .lab-card {
-      animation-name: facet-turn, facet-glint;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view(inline), view(inline);
-      animation-range: normal;
-    }
-    main #products .product-card {
-      animation-timeline: view(inline);
-    }
-  }
-}
-
-/* ── 3. The cast: Ridham's Memoji and the gem buddy ─────────────────── */
+/* ── 3. Ridham's Memoji ─────────────────────────────────────────── */
 
 /* About: the Memoji sits on the corner of the photo, in the same rounded
    tile as the guide button on tesconix.com. */
@@ -257,8 +246,7 @@ main #about .about-memoji {
   }
 }
 
-/* Contact: Ridham's Memoji stands on the heading's rule, with the
-   stone from the phone rail bobbing beside him. */
+/* Contact: Ridham's Memoji stands on the heading's rule. */
 main #contact .contact-head {
   position: relative;
 }
@@ -266,27 +254,23 @@ main #contact .contact-cast {
   display: flex;
   align-items: flex-end;
   gap: 4px;
-  width: 168px;
+  width: 118px;
   margin: 0 0 14px;
   pointer-events: none;
 }
 main #contact .contact-cast-me {
-  flex: 0 0 68%;
-  margin-bottom: -1px;
-}
-main #contact .contact-cast-buddy {
   flex: 1;
-  margin-bottom: 18%;
+  margin-bottom: -1px;
 }
 @media (min-width: 900px) {
   main #contact .contact-head {
-    padding-right: clamp(240px, 26vw, 360px);
+    padding-right: clamp(200px, 20vw, 280px);
   }
   main #contact .contact-cast {
     position: absolute;
     right: 0;
     bottom: 0;
-    width: clamp(240px, 25vw, 340px);
+    width: clamp(170px, 17vw, 240px);
     margin: 0;
   }
 }

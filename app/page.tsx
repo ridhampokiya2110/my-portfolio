@@ -17,6 +17,7 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import CustomCursor from "./components/CustomCursor";
 import StoneRail from "./components/StoneRail";
+import MemojiGuide from "./components/MemojiGuide";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -51,6 +52,7 @@ export default function Page() {
 
       <Footer />
       <StoneRail />
+      <MemojiGuide />
     </>
   );
 }

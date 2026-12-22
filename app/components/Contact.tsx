@@ -3,7 +3,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { personalInfo } from "../lib/data";
 import Memoji from "./Memoji";
-import GemBuddy from "./GemBuddy";
 
 const PROFILES = [
   { name: "LinkedIn", handle: "ridham-pokiya", href: personalInfo.linkedin },
@@ -67,11 +66,8 @@ export default function Contact() {
             (11) Contact / Inquiries
           </p>
 
-          {/* Ridham's Memoji, with the stone from the phone rail */}
+          {/* Ridham's Memoji */}
           <div className="contact-cast" aria-hidden="true">
-            <div className="contact-cast-buddy">
-              <GemBuddy />
-            </div>
             <div className="contact-cast-me">
               <Memoji />
             </div>

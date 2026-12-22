@@ -210,7 +210,7 @@ export default function Footer() {
           </div>
 
           {/* Internal pages */}
-          <nav aria-label="Site pages" style={{ display: "flex", gap: "20px" }}>
+          <nav aria-label="Site pages" style={{ display: "flex", flexWrap: "wrap", columnGap: "20px", rowGap: "2px" }}>
             {PAGE_LINKS.map((link) => (
               <Link
                 key={link.href}
@@ -225,6 +225,7 @@ export default function Footer() {
                   textDecoration: "none",
                   padding: "6px 0",
                   fontWeight: 600,
+                  whiteSpace: "nowrap",
                 }}
               >
                 {link.label}

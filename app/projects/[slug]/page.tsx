@@ -65,7 +65,7 @@ export default async function ProjectPage({ params }: Props) {
           <p className={styles.lead}>{p.desc}</p>
           <Tags items={p.tech} label="Built with" />
           <a className={styles.cta} href={p.link} target="_blank" rel="noopener noreferrer">
-            Open {hostOf(p.link)}
+            {hostOf(p.link).includes("cloudfront") ? "Open the live app" : `Open ${hostOf(p.link)}`}
           </a>
         </div>
       </div>
@@ -95,7 +95,7 @@ export default async function ProjectPage({ params }: Props) {
           </dd>
         </dl>
         <p>
-          {p.title} is one of the experiments in Ridham&apos;s lab: small, complete builds that are
+          {p.title}{" "}is one of the experiments in Ridham&apos;s lab: small, complete builds that are
           live on the web, where he tries an idea or a part of the {onAws ? "AWS" : "web"} stack end
           to end. You can open it at the address above.
         </p>

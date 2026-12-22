@@ -50,7 +50,8 @@ export default async function IssuerPage({ params }: Props) {
         <div>
           <h1>{i.name} certificates</h1>
           <p className={styles.lead}>
-            {i.certificates.length} certificates earned from {years[0]} to {years[years.length - 1]},{" "}
+            {i.certificates.length} certificates earned{" "}
+            {years[0] === years[years.length - 1] ? `in ${years[0]}` : `from ${years[0]} to ${years[years.length - 1]}`},{" "}
             {verifiable} of them checkable with the issuer.
           </p>
         </div>

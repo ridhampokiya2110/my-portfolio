@@ -27,7 +27,8 @@
 
 /* ── Shared parts of the content pages ── */
 .crumbs { padding-top: 22px; }
-.crumbs ol { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-muted); }
+.crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-muted); }
+.crumbs li { display: flex; align-items: center; }
 .crumbs li + li::before { content: "/"; margin: 0 10px; color: var(--border-strong); }
 .crumbs a { color: var(--ink-muted) !important; text-decoration: none !important; }
 .crumbs a:hover { color: var(--accent) !important; }
@@ -43,6 +44,10 @@
 .cards li p { margin: 6px 0 0 !important; font-size: 16px !important; line-height: 1.55 !important; }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px; margin: 0 0 24px; }
 .facts dt { font-size: 15px; color: var(--ink-muted); }
-.facts dd { margin: 0; font-size: 17px; color: var(--ink); }
+.facts dd { margin: 0; font-size: 17px; color: var(--ink); min-width: 0; }
+.facts dd a { word-break: break-all; }
+@media (max-width: 480px) { .facts { grid-template-columns: 1fr; gap: 2px; } .facts dd { margin-bottom: 12px; } }
 .cta { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--accent); color: var(--canvas) !important; text-decoration: none !important; font-weight: 600; margin: 4px 12px 12px 0; }
 .cta:hover { background: var(--accent-hover, var(--accent)); }
+/* Links inside running text stay inline on touch screens, so line spacing stays even. */
+.section p a, .section dd a, .section ul:not(.cards) li a { display: inline; min-height: 0; padding-block: 8px; }
